@@ -2,10 +2,10 @@ ValueSet: KR_Core_Medical_Department_Codes
 Id: krcore-medicaldepartment-codes
 Title: "KR Core Medical Department Codes"
 Description: "KR Core 의료인 진료과 코드집합"
-* ^version = "1.0.2"
+* ^version = "3.0.0-ballot"
 * ^status = #active
 * ^experimental = false
-* ^date = "2023-06-30"
+* ^date = "2026-10-27T19:15:17+09:00"
 * ^publisher = "HL7 Korea"
 * ^jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"
 * HIRA_Medical_Department#00 "일반의"

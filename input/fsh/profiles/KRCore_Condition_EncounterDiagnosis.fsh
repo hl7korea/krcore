@@ -8,12 +8,12 @@ Description: """KR Core Condition Profile for Encounter Diagnosis는 KR Core Ser
 * ^extension.valueCode = #trial-use
 * ^extension.valueCode.extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom"
 * ^extension.valueCode.extension.valueCanonical = "http://www.hl7korea.or.kr/fhir/krcore/ImplementationGuide/hl7.fhir.kr.core"
-* ^version = "2.0.0"
+* ^version = "3.0.0-ballot"
 * ^status = #active
-* ^date = "2025-08-29T13:39:02+09:00"
+* ^date = "2026-10-27T19:15:17+09:00"
 * ^publisher = "HL7 Korea"
 * ^jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"
-* ^purpose = "**KR CDI V2 진단 및 주호소 정보** 클래스에서 정의한 진단 정보 관련 항목들과 주요 추가 정보를 구조화하기 위해 정의한 Profile."
+* ^purpose = "**KR CDI 진단 및 주호소 정보** 클래스에서 정의한 진단 정보 관련 항목들과 주요 추가 정보를 구조화하기 위해 정의한 Profile."
 * . ^short = "KR Core Condition Profile for Encounter Diagnosis"
 * clinicalStatus MS
 * clinicalStatus ^short = "진단 임상적 상태: active | recurrence | relapse | inactive | remission | resolved"
@@ -26,7 +26,7 @@ Description: """KR Core Condition Profile for Encounter Diagnosis는 KR Core Ser
 * category[EnctrDiag] = KR_Core_Condition_Category_Types#진단
 * category[EnctrDiag] from KR_Core_Condition_Category_Codes (extensible)
 * code 1.. MS
-* code from KR_Core_KCD8_Codes (required)
+* code from KR_Core_KCD_Codes (required)
 * code ^short = "진단명"
 * code ^alias = "KRCDI: 진단명"
 * code.coding 1.. MS
@@ -38,5 +38,24 @@ Description: """KR Core Condition Profile for Encounter Diagnosis는 KR Core Ser
 * encounter only Reference(KRCore_Encounter)
 * encounter ^short = "진단 관련 내원 정보"
 * recordedDate 1.. MS
-* recordedDate ^short = "진단 일시 및 최초 기록 일시"
+* recordedDate ^short = "특정 질병에 대한 최초 진단이 확정되어 진단명이 기록된 일자"
 * recordedDate ^alias = "KRCDI: 진단 일자"
+// Restored from the published 3.0.0-ballot JSON after round-trip comparison.
+* ^mapping[0].identity = "workflow"
+* ^mapping[0].uri = "http://hl7.org/fhir/workflow"
+* ^mapping[0].name = "Workflow Pattern"
+* ^mapping[1].identity = "sct-concept"
+* ^mapping[1].uri = "http://snomed.info/conceptdomain"
+* ^mapping[1].name = "SNOMED CT Concept Domain Binding"
+* ^mapping[2].identity = "v2"
+* ^mapping[2].uri = "http://hl7.org/v2"
+* ^mapping[2].name = "HL7 v2 Mapping"
+* ^mapping[3].identity = "rim"
+* ^mapping[3].uri = "http://hl7.org/v3"
+* ^mapping[3].name = "RIM Mapping"
+* ^mapping[4].identity = "w5"
+* ^mapping[4].uri = "http://hl7.org/fhir/fivews"
+* ^mapping[4].name = "FiveWs Pattern Mapping"
+* ^mapping[5].identity = "sct-attr"
+* ^mapping[5].uri = "http://snomed.org/attributebinding"
+* ^mapping[5].name = "SNOMED CT Attribute Binding"

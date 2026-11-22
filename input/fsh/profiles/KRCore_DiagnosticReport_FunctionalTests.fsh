@@ -8,12 +8,12 @@ Description: """KR Core DiagnosticReport Profile for Functional Tests는 KR Core
 * ^extension.valueCode = #trial-use
 * ^extension.valueCode.extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom"
 * ^extension.valueCode.extension.valueCanonical = "http://www.hl7korea.or.kr/fhir/krcore/ImplementationGuide/hl7.fhir.kr.core"
-* ^version = "2.0.0"
+* ^version = "3.0.0-ballot"
 * ^status = #active
-* ^date = "2025-08-29T13:39:02+09:00"
+* ^date = "2026-10-27T19:15:17+09:00"
 * ^publisher = "HL7 Korea"
 * ^jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"
-* ^purpose = "**KR CDI V2 기능검사** 클래스에서 정의한 진단 관련 항목들과 주요 추가 정보를 구조화하기 위해 정의한 Profile."
+* ^purpose = "**KR CDI 기능검사** 클래스에서 정의한 진단 관련 항목들과 주요 추가 정보를 구조화하기 위해 정의한 Profile."
 * . ^short = "KR Core DiagnosticReport Profile for Functional Tests"
 * extension contains KRCore_TestRequestDateTime_Extension named krcore-testRequestDateTime 1..1 MS
 * extension[krcore-testRequestDateTime] ^short = "기능검사 일자"
@@ -62,3 +62,16 @@ Description: """KR Core DiagnosticReport Profile for Functional Tests는 KR Core
 * result ^type.targetProfile[=].extension.valueBoolean = true
 * conclusion ^short = "기능검사 결과 판독 소견"
 * conclusionCode ^short = "코드화된 기능검사 결과 판독 소견"
+// Restored from the published 3.0.0-ballot JSON after round-trip comparison.
+* ^mapping[0].identity = "workflow"
+* ^mapping[0].uri = "http://hl7.org/fhir/workflow"
+* ^mapping[0].name = "Workflow Pattern"
+* ^mapping[1].identity = "v2"
+* ^mapping[1].uri = "http://hl7.org/v2"
+* ^mapping[1].name = "HL7 v2 Mapping"
+* ^mapping[2].identity = "rim"
+* ^mapping[2].uri = "http://hl7.org/v3"
+* ^mapping[2].name = "RIM Mapping"
+* ^mapping[3].identity = "w5"
+* ^mapping[3].uri = "http://hl7.org/fhir/fivews"
+* ^mapping[3].name = "FiveWs Pattern Mapping"

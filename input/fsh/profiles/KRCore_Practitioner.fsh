@@ -11,14 +11,14 @@ Description: """KR Core Practitioner Profile은 KR Core Server와 KR Core Client
 
 
 ※ 주의사항
-+ KR Core Practitioner Profile은 **반드시(SHALL)** 의사 외 보건의료 서비스 관련자 정보를 표현하기 위한 목적으로만 한정하여 사용한다."""
++ KR Core Practitioner Profile을 단독으로 적용하는 경우에는 **반드시(SHALL)** 의사 외 보건의료 서비스 관련자 정보를 표현하기 위한 목적으로만 한정하여 사용한다."""
 * ^extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
 * ^extension.valueCode = #trial-use
 * ^extension.valueCode.extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom"
 * ^extension.valueCode.extension.valueCanonical = "http://www.hl7korea.or.kr/fhir/krcore/ImplementationGuide/hl7.fhir.kr.core"
-* ^version = "2.0.0"
+* ^version = "3.0.0-ballot"
 * ^status = #active
-* ^date = "2025-08-29T13:39:02+09:00"
+* ^date = "2026-10-27T19:15:17+09:00"
 * ^publisher = "HL7 Korea"
 * ^jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"
 * ^purpose = "보건의료 서비스 제공 과정에 직접 또는 간접적으로 관여하는 사람의 정보를 FHIR Practitioner 리소스를 기반으로 구조화하기 위해 정의한 범용 Profile."
@@ -36,3 +36,16 @@ Description: """KR Core Practitioner Profile은 KR Core Server와 KR Core Client
 * qualification ^short = "보건의료 종사자 자격증 정보"
 * qualification.identifier ^short = "보건의료 종사자 자격증 식별 정보"
 * qualification.code ^short = "보건의료 종사자 자격증 종류 정보"
+// Restored from the published 3.0.0-ballot JSON after round-trip comparison.
+* ^mapping[0].identity = "v2"
+* ^mapping[0].uri = "http://hl7.org/v2"
+* ^mapping[0].name = "HL7 v2 Mapping"
+* ^mapping[1].identity = "rim"
+* ^mapping[1].uri = "http://hl7.org/v3"
+* ^mapping[1].name = "RIM Mapping"
+* ^mapping[2].identity = "servd"
+* ^mapping[2].uri = "http://www.omg.org/spec/ServD/1.0/"
+* ^mapping[2].name = "ServD"
+* ^mapping[3].identity = "w5"
+* ^mapping[3].uri = "http://hl7.org/fhir/fivews"
+* ^mapping[3].name = "FiveWs Pattern Mapping"

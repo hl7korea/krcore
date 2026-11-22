@@ -1,17 +1,17 @@
 Instance: krcore-sp-medicationrequest-authoredon
 InstanceOf: SearchParameter
+Title: "KR Core SearchParameter MedicationRequest AuthoredOn"
+Description: "약물 처방 일시"
 Usage: #definition
-* extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
-* extension[=].valueCode = #MAY
-* extension[+].url = "http://hl7.org/fhir/StructureDefinition/note"
-* extension[=].valueAnnotation.text = "KR Core Client는 **반드시(SHALL)** *second* + *time offset* 수준의 정확도를 가지는 값을 제공해야 한다. KR Core Server는 **반드시(SHALL)** *second* + *time offset* 수준의 정확도를 가지는 값을 지원해야 한다."
+* extension.url = "http://hl7.org/fhir/StructureDefinition/note"
+* extension.valueAnnotation.text = "KR Core Client는 **반드시(SHALL)** *second* + *time offset* 수준의 정확도를 가지는 값을 제공해야 한다. KR Core Server는 **반드시(SHALL)** *second* + *time offset* 수준의 정확도를 가지는 값을 지원해야 한다."
 * url = "http://www.hl7korea.or.kr/fhir/krcore/SearchParameter/krcore-sp-medicationrequest-authoredon"
-* version = "2.0.0"
+* version = "3.0.0-ballot"
 * name = "KRCoreSearchParameterMedicationRequestAuthoredOn"
 * derivedFrom = "http://hl7.org/fhir/SearchParameter/MedicationRequest-authoredon"
 * status = #active
 * experimental = false
-* date = "2025-08-29T13:39:02+09:00"
+* date = "2026-10-27T19:15:17+09:00"
 * publisher = "HL7 Korea"
 * description = "약물 처방 일시"
 * jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"

@@ -8,12 +8,12 @@ Description: """KR Core MedicationRequest Profile은 KR Core Server와 KR Core C
 * ^extension.valueCode = #trial-use
 * ^extension.valueCode.extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom"
 * ^extension.valueCode.extension.valueCanonical = "http://www.hl7korea.or.kr/fhir/krcore/ImplementationGuide/hl7.fhir.kr.core"
-* ^version = "2.0.0"
+* ^version = "3.0.0-ballot"
 * ^status = #active
-* ^date = "2025-08-29T13:39:02+09:00"
+* ^date = "2026-10-27T19:15:17+09:00"
 * ^publisher = "HL7 Korea"
 * ^jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"
-* ^purpose = "**KR CDI V2 약물 정보** 클래스에서 정의한 약품 처방 정보 관련 항목들과 주요 추가 정보를 구조화하기 위해 정의한 Profile."
+* ^purpose = "**KR CDI 약물 정보** 클래스에서 정의한 약품 처방 정보 관련 항목들과 주요 추가 정보를 구조화하기 위해 정의한 Profile."
 * . ^short = "KR Core MedicationRequest Profile"
 * status MS
 * status ^short = "처방 상태: active | on-hold | cancelled | completed | entered-in-error | stopped | draft | unknown"
@@ -48,7 +48,9 @@ Description: """KR Core MedicationRequest Profile은 KR Core Server와 KR Core C
 * subject only Reference(KRCore_Patient)
 * subject MS
 * subject ^short = "처방 대상"
+* authoredOn 1.. MS
 * authoredOn ^short = "처방 일시"
+* authoredOn ^alias[0] = "KRCDI: 처방 일시"
 * dosageInstruction 1.. MS
 * dosageInstruction ^short = "약물 투여 및 복용 지침"
 * dosageInstruction.text MS
@@ -98,3 +100,19 @@ Description: """KR Core MedicationRequest Profile은 KR Core Server와 KR Core C
 * dispenseRequest.expectedSupplyDuration.code ^example.valueCode = #d
 * dispenseRequest.expectedSupplyDuration.code ^binding.extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName"
 * dispenseRequest.expectedSupplyDuration.code ^binding.extension.valueString = "UnitsOfTime"
+// Restored from the published 3.0.0-ballot JSON after round-trip comparison.
+* ^mapping[0].identity = "workflow"
+* ^mapping[0].uri = "http://hl7.org/fhir/workflow"
+* ^mapping[0].name = "Workflow Pattern"
+* ^mapping[1].identity = "script10.6"
+* ^mapping[1].uri = "http://ncpdp.org/SCRIPT10_6"
+* ^mapping[1].name = "Mapping to NCPDP SCRIPT 10.6"
+* ^mapping[2].identity = "rim"
+* ^mapping[2].uri = "http://hl7.org/v3"
+* ^mapping[2].name = "RIM Mapping"
+* ^mapping[3].identity = "w5"
+* ^mapping[3].uri = "http://hl7.org/fhir/fivews"
+* ^mapping[3].name = "FiveWs Pattern Mapping"
+* ^mapping[4].identity = "v2"
+* ^mapping[4].uri = "http://hl7.org/v2"
+* ^mapping[4].name = "HL7 v2 Mapping"

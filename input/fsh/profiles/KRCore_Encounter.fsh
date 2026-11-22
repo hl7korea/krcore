@@ -8,12 +8,12 @@ Description: """KR Core Encounter Profile은 KR Core Server와 KR Core Client가
 * ^extension.valueCode = #trial-use
 * ^extension.valueCode.extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom"
 * ^extension.valueCode.extension.valueCanonical = "http://www.hl7korea.or.kr/fhir/krcore/ImplementationGuide/hl7.fhir.kr.core"
-* ^version = "2.0.0"
+* ^version = "3.0.0-ballot"
 * ^status = #active
-* ^date = "2025-08-29T13:39:02+09:00"
+* ^date = "2026-10-27T19:15:17+09:00"
 * ^publisher = "HL7 Korea"
 * ^jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"
-* ^purpose = "**KR CDI V2 내원 정보** 클래스에서 정의한 항목들과 주요 추가 정보를 FHIR Encounter 리소스를 기반으로 구조화하기 위해 정의한 Profile."
+* ^purpose = "**KR CDI 내원 정보** 클래스에서 정의한 항목들과 주요 추가 정보를 FHIR Encounter 리소스를 기반으로 구조화하기 위해 정의한 Profile."
 * . ^short = "KR Core Encounter Profile"
 * extension contains KRCore_InsuranceTypes_Extension named krcore-insuranceTypes 0..1
 * extension[krcore-insuranceTypes] ^alias[0] = "KRCDI: 건강보험유형"
@@ -51,3 +51,16 @@ Description: """KR Core Encounter Profile은 KR Core Server와 KR Core Client가
 * period.end ^alias[0] = "KRCDI: 종료 일자"
 * serviceProvider only Reference(KRCore_HealthcareOrganization or KRCore_Organization)
 * serviceProvider ^short = "진료 기관"
+// Restored from the published 3.0.0-ballot JSON after round-trip comparison.
+* ^mapping[0].identity = "workflow"
+* ^mapping[0].uri = "http://hl7.org/fhir/workflow"
+* ^mapping[0].name = "Workflow Pattern"
+* ^mapping[1].identity = "rim"
+* ^mapping[1].uri = "http://hl7.org/v3"
+* ^mapping[1].name = "RIM Mapping"
+* ^mapping[2].identity = "w5"
+* ^mapping[2].uri = "http://hl7.org/fhir/fivews"
+* ^mapping[2].name = "FiveWs Pattern Mapping"
+* ^mapping[3].identity = "v2"
+* ^mapping[3].uri = "http://hl7.org/v2"
+* ^mapping[3].name = "HL7 v2 Mapping"

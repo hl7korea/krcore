@@ -3,10 +3,10 @@ Id: mohw-practitioner-qualification-types
 Title: "MOHW Practitioner Qualification Types"
 Description: "보건복지부 면허종별/자격종별 코드체계"
 * ^url = "http://www.hl7korea.or.kr/CodeSystem/mohw-practitioner-qualification-types"
-* ^version = "1.0.2"
+* ^version = "3.0.0-ballot"
 * ^status = #active
 * ^experimental = false
-* ^date = "2023-06-30"
+* ^date = "2026-10-27T19:15:17+09:00"
 * ^publisher = "HL7 Korea"
 * ^jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"
 * ^caseSensitive = false

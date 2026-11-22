@@ -8,12 +8,12 @@ Description: """KR Core AllergyIntolerance Profile은 KR Core Server와 KR Core 
 * ^extension.valueCode = #trial-use
 * ^extension.valueCode.extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom"
 * ^extension.valueCode.extension.valueCanonical = "http://www.hl7korea.or.kr/fhir/krcore/ImplementationGuide/hl7.fhir.kr.core"
-* ^version = "2.0.0"
+* ^version = "3.0.0-ballot"
 * ^status = #active
-* ^date = "2025-08-29T13:39:02+09:00"
+* ^date = "2026-10-27T19:15:17+09:00"
 * ^publisher = "HL7 Korea"
 * ^jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"
-* ^purpose = "**KR CDI V2 알레르기 불내성** 클래스에서 정의한 항목들과 주요 추가 정보를 구조화하기 위해 정의한 Profile."
+* ^purpose = "**KR CDI 알레르기 불내성** 클래스에서 정의한 항목들과 주요 추가 정보를 구조화하기 위해 정의한 Profile."
 * . ^short = "KR Core AllergyIntolerance Profile"
 * clinicalStatus ^short = "알레르기 및 불내성 상태: active | inactive | resolved"
 * category ^short = "알레르기 및 불내성 원인 구분: food | medication | environment | biologic"
@@ -25,10 +25,10 @@ Description: """KR Core AllergyIntolerance Profile은 KR Core Server와 KR Core 
 * code from KR_Core_ATC_Codes (preferred)
 * code ^short = "알레르기 및 불내성의 원인 물질 및 증상"
 * code ^comment = "기존 AllergyIntolerance.code는 알레르기 및 불내성 원인물질과 증상 등을 표현하는 데 사용할 수 있으나, KR Core에서는 사용 용도를 명확하게 하기 위하여 원인물질만을 표현하도록 사용 범위를 좁힘. 알레르기 및 불내성 증상은 AllergyIntolerance.reaction.manifestation으로 표현."
+* code ^alias[0] = "KRCDI: 원인 물질"
 * code.coding.system 1.. MS
 * code.coding.code 1.. MS
 * code.text ^short = "알레르기 및 불내성의 원인 물질 및 증상 서술"
-* code.text ^alias[0] = "KRCDI: 원인 물질"
 * patient only Reference(KRCore_Patient)
 * patient MS
 * patient ^short = "알레르기 및 불내성 대상 환자"
@@ -39,5 +39,16 @@ Description: """KR Core AllergyIntolerance Profile은 KR Core Server와 KR Core 
 * onsetDateTime ^alias[0] = "KRCDI: 발생일"
 * reaction ^short = "알레르기 및 불내성 반응"
 * reaction.manifestation ^short = "알레르기 및 불내성 반응 증상"
+* reaction.manifestation ^alias[0] = "KRCDI: 증상"
+* reaction.manifestation ^alias[+] = "Signs"
 * reaction.manifestation.text ^short = "알레르기 및 불내성 반응 증상 서술"
-* reaction.manifestation.text ^alias[0] = "KRCDI: 증상"
+// Restored from the published 3.0.0-ballot JSON after round-trip comparison.
+* ^mapping[0].identity = "rim"
+* ^mapping[0].uri = "http://hl7.org/v3"
+* ^mapping[0].name = "RIM Mapping"
+* ^mapping[1].identity = "w5"
+* ^mapping[1].uri = "http://hl7.org/fhir/fivews"
+* ^mapping[1].name = "FiveWs Pattern Mapping"
+* ^mapping[2].identity = "v2"
+* ^mapping[2].uri = "http://hl7.org/v2"
+* ^mapping[2].name = "HL7 v2 Mapping"

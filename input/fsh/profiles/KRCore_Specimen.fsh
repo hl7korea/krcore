@@ -8,12 +8,12 @@ Description: """KR Core Specimen Profile은 KR Core Server와 KR Core Client가 
 * ^extension.valueCode = #trial-use
 * ^extension.valueCode.extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom"
 * ^extension.valueCode.extension.valueCanonical = "http://www.hl7korea.or.kr/fhir/krcore/ImplementationGuide/hl7.fhir.kr.core"
-* ^version = "2.0.0"
+* ^version = "3.0.0-ballot"
 * ^status = #active
-* ^date = "2025-08-29T13:39:02+09:00"
+* ^date = "2026-10-27T19:15:17+09:00"
 * ^publisher = "HL7 Korea"
 * ^jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"
-* ^purpose = "**KR CDI V2 검체** 클래스에서 정의한 항목들과 주요 추가 정보를 구조화하기 위해 정의한 Profile."
+* ^purpose = "**KR CDI 검체검사** 클래스에서 정의한 항목들과 주요 추가 정보를 구조화하기 위해 정의한 Profile."
 * . ^short = "KR Core Specimen Profile"
 * identifier ^short = "검사실 외부에서 부여된 검체 ID"
 * identifier.system 1..
@@ -27,6 +27,21 @@ Description: """KR Core Specimen Profile은 KR Core Server와 KR Core Client가 
 * subject only Reference(KRCore_Patient or Group or Device or Substance or Location)
 * subject ^short = "검체 출처"
 * collection ^short = "검체 채취 정보"
+* collection.collectedDateTime 0..1
+* collection.collectedDateTime only dateTime
+* collection.collectedDateTime ^sliceName = "collectedDateTime"
+* collection.collectedDateTime ^short = "검체채취일시"
+* collection.collectedDateTime ^alias = "KRCDI: 검체채취일시"
 * collection.bodySite ^short = "채취 부위"
 * collection.bodySite.coding.system 1..
 * collection.bodySite.coding.code 1..
+// Restored from the published 3.0.0-ballot JSON after round-trip comparison.
+* ^mapping[0].identity = "rim"
+* ^mapping[0].uri = "http://hl7.org/v3"
+* ^mapping[0].name = "RIM Mapping"
+* ^mapping[1].identity = "w5"
+* ^mapping[1].uri = "http://hl7.org/fhir/fivews"
+* ^mapping[1].name = "FiveWs Pattern Mapping"
+* ^mapping[2].identity = "v2"
+* ^mapping[2].uri = "http://hl7.org/v2"
+* ^mapping[2].name = "HL7 v2 Mapping"

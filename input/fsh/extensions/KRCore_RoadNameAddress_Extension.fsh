@@ -7,8 +7,8 @@ Context: Address
 * ^extension.valueCode = #trial-use
 * ^extension.valueCode.extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom"
 * ^extension.valueCode.extension.valueCanonical = "http://www.hl7korea.or.kr/fhir/krcore/ImplementationGuide/hl7.fhir.kr.core"
-* ^version = "2.0.0"
-* ^date = "2025-08-29T13:39:02+09:00"
+* ^version = "3.0.0-ballot"
+* ^date = "2026-10-27T19:15:17+09:00"
 * ^publisher = "HL7 Korea"
 * ^jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"
 * ^purpose = "한국의 도로명 주소 정보를 구조화하기 위해 정의한 범용 Extension."
@@ -31,3 +31,7 @@ Context: Address
 * extension[complements] ^short = "참고항목"
 * extension[complements].value[x] 1..
 * extension[complements].value[x] only string
+// Restored from the published 3.0.0-ballot JSON after round-trip comparison.
+* ^mapping[0].identity = "rim"
+* ^mapping[0].uri = "http://hl7.org/v3"
+* ^mapping[0].name = "RIM Mapping"

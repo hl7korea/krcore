@@ -1,24 +1,24 @@
 Instance: krcore-capabilitystatement-client
 InstanceOf: CapabilityStatement
+Title: "KR Core Client CapabilityStatement"
+Description: "이 CapabilityStatement는 보건의료데이터 생성(create), 수정(update), 읽기(read), 검색(search) 요청을 시작하는 역할을 담당하는 **KR Core Client**에 대한 기본 규칙을 설명한다. KR Core Client가 지원해야 하는 KR Core Profile, RESTful API, 검색 인자(Search Parameter)의 전체 목록은 이 CapabilityStatement에 정의되어 있다."
 Usage: #definition
 * extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status"
 * extension.valueCode = #trial-use
 * extension.valueCode.extension.url = "http://hl7.org/fhir/StructureDefinition/structuredefinition-conformance-derivedFrom"
 * extension.valueCode.extension.valueCanonical = "http://www.hl7korea.or.kr/fhir/krcore/ImplementationGuide/hl7.fhir.kr.core"
 * url = "http://www.hl7korea.or.kr/fhir/krcore/CapabilityStatement/krcore-capabilitystatement-client"
-* version = "2.0.0"
+* version = "3.0.0-ballot"
 * name = "KRCoreClientCapabilityStatement"
 * title = "KR Core Client CapabilityStatement"
 * status = #active
 * experimental = false
-* date = "2023-06-30"
+* date = "2026-10-27T18:08:41+09:00"
 * publisher = "HL7 Korea"
 * description = "이 CapabilityStatement는 보건의료데이터 생성(create), 수정(update), 읽기(read), 검색(search) 요청을 시작하는 역할을 담당하는 **KR Core Client**에 대한 기본 규칙을 설명한다. KR Core Client가 지원해야 하는 KR Core Profile, RESTful API, 검색 인자(Search Parameter)의 전체 목록은 이 CapabilityStatement에 정의되어 있다."
 * jurisdiction = urn:iso:std:iso:3166#KR "Korea, Republic of"
 * kind = #requirements
 * instantiates = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-capabilitystatement-client"
-* instantiates.extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
-* instantiates.extension.valueCode = #SHALL
 * fhirVersion = #4.0.1
 * format[0] = #application/fhir+xml
 * format[+] = #application/fhir+json
@@ -27,8 +27,6 @@ Usage: #definition
 * format[+].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * format[=].extension.valueCode = #SHALL
 * patchFormat = #application/fhir+json
-* patchFormat.extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
-* patchFormat.extension.valueCode = #SHOULD
 * rest.mode = #client
 * rest.documentation = "KR Core Client는 다음 사항을 **반드시(SHALL)** 준수:\n\n\n1. KR Core Server CapabilityStatement에 정의된 RESTful Operations, Search Parameters를 활용하여, 하나 이상의 KR Core Profile에 대하여 리소스 등록 및 쿼리 지원.\n\n1. KR Core IG의 [General Requirements](general_requirements.html) 및 [Element Support and Responsibilities](element_support_and_responsibilities.html) 준수."
 * rest.resource[0].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
@@ -185,11 +183,8 @@ Usage: #definition
 * rest.resource[=].type = #DiagnosticReport
 * rest.resource[=].supportedProfile[0] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-diagnostic-imaging"
 * rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-function-tests"
-* rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-laboratory-results"
-* rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-pathology-results"
+* rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-specimen-results"
 * rest.resource[=].supportedProfile[0].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
-* rest.resource[=].supportedProfile[=].extension.valueCode = #SHALL
-* rest.resource[=].supportedProfile[+].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension.valueCode = #SHALL
 * rest.resource[=].supportedProfile[+].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension.valueCode = #SHALL
@@ -614,6 +609,10 @@ Usage: #definition
 * rest.resource[=].type = #Observation
 * rest.resource[=].supportedProfile[0] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-observation-function-test"
 * rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-observation-laboratory-result"
+* rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-observation-lst-pref"
+* rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-socialhistory"
+* rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-alcoholusestatus"
+* rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-smokingstatus"
 * rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-vitalsigns"
 * rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-bloodpressure"
 * rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-bodyheight"
@@ -623,6 +622,14 @@ Usage: #definition
 * rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-pulseoximetry"
 * rest.resource[=].supportedProfile[+] = "http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-respiratoryrate"
 * rest.resource[=].supportedProfile[0].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension.valueCode = #SHALL
+* rest.resource[=].supportedProfile[+].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension.valueCode = #SHALL
+* rest.resource[=].supportedProfile[+].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension.valueCode = #SHALL
+* rest.resource[=].supportedProfile[+].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
+* rest.resource[=].supportedProfile[=].extension.valueCode = #SHALL
+* rest.resource[=].supportedProfile[+].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension.valueCode = #SHALL
 * rest.resource[=].supportedProfile[+].extension.url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].supportedProfile[=].extension.valueCode = #SHALL

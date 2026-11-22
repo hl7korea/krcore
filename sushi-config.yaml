@@ -1,74 +1,1636 @@
-id: hl7.fhir.kr.core
+# KR Core 3.0.0-ballot editable sources reconstructed from the official distribution.
 canonical: http://www.hl7korea.or.kr/fhir/krcore
+fhirVersion: 4.0.1
+FSHOnly: false
+applyExtensionMetadataToRoot: false
+id: hl7.fhir.kr.core
 name: KR_Core_IG
-title: KR Core Implementation Guide
 status: active
+version: 3.0.0-ballot
+dependencies:
+  hl7.terminology.r4:
+    version: 7.5.0
+    uri: http://terminology.hl7.org/ImplementationGuide/hl7.terminology
+    id: hl7tx
+    extension:
+      - url: http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment
+        valueMarkdown: Automatically added as a dependency - all IGs depend on HL7 Terminology
+  hl7.fhir.uv.extensions.r4:
+    version: 5.3.0
+    uri: http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions
+    id: hl7ext
+    extension:
+      - url: http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment
+        valueMarkdown: Automatically added as a dependency - all IGs depend on the HL7
+          Extension Pack
+  hl7.fhir.uv.smart-app-launch:
+    version: 2.2.0
+    uri: http://hl7.org/fhir/smart-app-launch/ImplementationGuide/hl7.fhir.uv.smart-app-launch
+    id: hl7_fhir_uv_smart_app_launch
+title: KR Core Implementation Guide
+date: 2026-10-27
+publisher:
+  name: HL7 Korea
+contact:
+  - name: HL7 Korea
+    telecom:
+      - system: url
+        value: http://www.hl7korea.or.kr/
+      - system: email
+        value: hl7korea@gmail.com
+  - name: Korea Health Information Service (Project Sponsor)
+    telecom:
+      - system: url
+        value: https://k-his.or.kr/
+        use: work
+  - name: HealthAll Inc. (STU1, STU2 Developer)
+    telecom:
+      - system: phone
+        value: 82-53-384-8590
+        use: work
+      - system: email
+        value: contact@healthall.co.kr
+        use: work
+      - system: url
+        value: https://www.healthall.co.kr/
+        use: work
+description: KR Core
+jurisdiction:
+  - coding:
+      - system: urn:iso:std:iso:3166
+        code: KR
+        display: Korea, Republic of
+license: CC0-1.0
+language: ko
 extension:
   - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status
     valueCode: trial-use
-license: CC0-1.0
-date: '2025-08-29'
-version: 2.0.0
-fhirVersion: 4.0.1
-description: KR Core
 copyrightYear: 2022+
-releaseLabel: 'STU 2'
-publisher:
-  name: HL7 Korea
-  url: http://www.hl7korea.or.kr/
-  email: hl7korea@gmail.com
-contact:
-- name: Korea Health Information Service (Project Sponsor)
-  telecom:
-  - system: url
-    value: https://k-his.or.kr/
-    use: work
-- name: HealthAll Inc. (STU1, STU2 Developer)
-  telecom:
-  - system: phone
-    value: 82-53-384-8590
-    use: work
-  - system: email
-    value: contact@healthall.co.kr
-    use: work
-  - system: url
-    value: https://www.healthall.co.kr/
-    use: work
-jurisdiction: urn:iso:std:iso:3166#KR "Korea, Republic of"
-# jurisdiction: urn:ietf:bcp:47#ko "Korean"
-dependencies:
-  hl7.fhir.uv.smart-app-launch: 2.0.0
-language: ko
+releaseLabel: STU 3
+pages:
+  index.md:
+    title: KR Core Implementation Guide (IG)
+  kr_cdi.md:
+    title: KR CDI
+  general_requirements.md:
+    title: General Requirements
+  element_support_and_responsibilities.md:
+    title: Element Support and Responsibilities
+  key_terms.md:
+    title: Key Terms
+  general_guidance.md:
+    title: General Guidance
+  profiles_and_extensions.md:
+    title: Profiles and Extensions
+  search_parameters.md:
+    title: Search Parameters
+  terminology.md:
+    title: Terminology
+  actor_definitions.md:
+    title: Actor Definitions
+  capability_statements.md:
+    title: Capability Statements
+  examples.md:
+    title: Examples
+  downloads.md:
+    title: Downloads
+  change_log.md:
+    title: Change Log
 parameters:
-  releaselabel: STU2
-  i18n-default-lang: ko-KR
-  show-inherited-invariants: false
+  releaselabel: STU3
+  i18n-default-lang: en
+  display-warnings: "true"
+  show-inherited-invariants: "false"
+  no-xig-link: "true"
   no-narrative:
-  - CodeSystem/*
-  - ValueSet/*
-  - ConceptMap/*
-  - NamingSystem/*
-  - SearchParameter/*
+    - CodeSystem/*
+    - ValueSet/*
+    - ConceptMap/*
+    - NamingSystem/*
+    - SearchParameter/*
   special-url:
-  - http://www.hl7korea.or.kr/fhir/krcore
-  - http://www.hl7korea.or.kr/Identifier/mohw-md-license-id
-  - http://www.hl7korea.or.kr/CodeSystem/mohw-practitioner-license-types
-  - http://www.hl7korea.or.kr/CodeSystem/mohw-practitioner-qualification-types
-  - http://www.hl7korea.or.kr/CodeSystem/hira-insurance-types
-  - http://www.hl7korea.or.kr/CodeSystem/hira-medical-department
-  - http://www.hl7korea.or.kr/CodeSystem/hira-healthcare-organization-types
-  - http://www.hl7korea.or.kr/CodeSystem/hira-edi-material
-  - http://www.hl7korea.or.kr/CodeSystem/hira-edi-procedure
-  - http://www.hl7korea.or.kr/CodeSystem/hira-edi-medication
-  - http://www.hl7korea.or.kr/Identifier/hira-krnpi
-  - http://www.hl7korea.or.kr/CodeSystem/kostat-kcd-8
-  - http://www.hl7korea.or.kr/CodeSystem/kpis-kdcode
-  - http://www.hl7korea.or.kr/CodeSystem/kdca-vcnt-types
-  - http://hl7.org/fhir/smart-app-launch/ImplementationGuide/hl7.fhir.uv.smart-app-launch
-  - http://www.hl7korea.or.kr/fhir/krcore/CodeSystem/krcore-condition-category-types
-  apply-version: false
-  default-version: true
-  apply-jurisdiction: true
-  apply-contact: false
-  apply-publisher: true
-FSHOnly: false
+    - http://www.hl7korea.or.kr/fhir/krcore
+    - http://www.hl7korea.or.kr/Identifier/mohw-md-license-id
+    - http://www.hl7korea.or.kr/CodeSystem/mohw-practitioner-license-types
+    - http://www.hl7korea.or.kr/CodeSystem/mohw-practitioner-qualification-types
+    - http://www.hl7korea.or.kr/CodeSystem/hira-insurance-types
+    - http://www.hl7korea.or.kr/CodeSystem/hira-medical-department
+    - http://www.hl7korea.or.kr/CodeSystem/hira-healthcare-organization-types
+    - http://www.hl7korea.or.kr/CodeSystem/hira-edi-material
+    - http://www.hl7korea.or.kr/CodeSystem/hira-edi-procedure
+    - http://www.hl7korea.or.kr/CodeSystem/hira-edi-medication
+    - http://www.hl7korea.or.kr/Identifier/hira-krnpi
+    - http://www.hl7korea.or.kr/CodeSystem/kostat-kcd-8
+    - http://www.hl7korea.or.kr/CodeSystem/kostat-kcd-9
+    - http://www.hl7korea.or.kr/CodeSystem/kpis-kdcode
+    - http://www.hl7korea.or.kr/CodeSystem/kdca-vcnt-types
+    - http://hl7.org/fhir/smart-app-launch/ImplementationGuide/hl7.fhir.uv.smart-app-launch
+    - http://www.hl7korea.or.kr/fhir/krcore/CodeSystem/krcore-condition-category-types
+  apply-version: "true"
+  apply-jurisdiction: "true"
+  apply-contact: "false"
+  apply-publisher: "true"
+  version-comparison: 2.0.0
+resources:
+  ValueSet/krcore-atc-codes:
+    name: ATC Codes
+    description: 모든 ATC 코드를 포함한 코드집합
+    exampleBoolean: false
+  CodeSystem/hira-edi-material:
+    name: HIRA EDI Material
+    description: 건강보험심사평가원 EDI 치료재료 코드체계
+    exampleBoolean: false
+  NamingSystem/ns-hira-edi-material:
+    name: HIRA EDI Material
+    description: 건강보험심사평가원 EDI 치료재료 코드 명명체계
+    exampleBoolean: false
+  CodeSystem/hira-edi-medication:
+    name: HIRA EDI Medication
+    description: 건강보험심사평가원 EDI 약제 코드체계
+    exampleBoolean: false
+  NamingSystem/ns-hira-edi-medication:
+    name: HIRA EDI Medication
+    description: 건강보험심사평가원 EDI 약제 코드 명명체계
+    exampleBoolean: false
+  CodeSystem/hira-edi-procedure:
+    name: HIRA EDI Procedure
+    description: 건강보험심사평가원 EDI 진료행위 코드체계
+    exampleBoolean: false
+  NamingSystem/ns-hira-edi-procedure:
+    name: HIRA EDI Procedure
+    description: 건강보험심사평가원 EDI 진료행위 코드 명명체계
+    exampleBoolean: false
+  NamingSystem/ns-hira-healthcare-organization-identifier:
+    name: HIRA Healthcare Organization Identifier
+    description: 건강보험심사평가원 요양기관 식별자 명명체계
+    exampleBoolean: false
+  CodeSystem/hira-healthcare-organization-types:
+    name: HIRA Healthcare Organization Types
+    description: 건강보험심사평가원 요양종별 코드체계
+    exampleBoolean: false
+  NamingSystem/ns-hira-healthcare-organization-types:
+    name: HIRA Healthcare Organization Types
+    description: 건강보험심사평가원 요양종별 코드 명명체계
+    exampleBoolean: false
+  CodeSystem/hira-insurance-types:
+    name: HIRA Insurance Types
+    description: 건강보험심사평가원 보험자구분 코드체계
+    exampleBoolean: false
+  NamingSystem/ns-hira-insurance-types:
+    name: HIRA Insurance Types
+    description: 건강보험심사평가원 보험자구분 코드 명명체계
+    exampleBoolean: false
+  CodeSystem/hira-medical-department:
+    name: HIRA Medical Department
+    description: 건강보험심사평가원 진료과목 코드체계
+    exampleBoolean: false
+  NamingSystem/ns-hira-medical-department:
+    name: HIRA Medical Department
+    description: 건강보험심사평가원 진료과목 코드 명명체계
+    exampleBoolean: false
+  CodeSystem/kostat-kcd-8:
+    name: KOSTAT KCD-8
+    description: 통계청 제8차 한국표준질병·사인분류표 코드체계
+    exampleBoolean: false
+  NamingSystem/ns-kostat-kcd-8:
+    name: KOSTAT KCD-8
+    description: 통계청 제8차 한국표준질병·사인분류표 코드 명명체계
+    exampleBoolean: false
+  CodeSystem/kostat-kcd-9:
+    name: KOSTAT KCD-9
+    description: 통계청 제9차 한국표준질병·사인분류표 코드체계
+    exampleBoolean: false
+  NamingSystem/ns-kostat-kcd-9:
+    name: KOSTAT KCD-9
+    description: 통계청 제9차 한국표준질병·사인분류표 코드 명명체계
+    exampleBoolean: false
+  CodeSystem/kpis-kdcode:
+    name: KPIS Korea Drug Code
+    description: 의약품관리종합정보센터 KD 코드체계
+    exampleBoolean: false
+  NamingSystem/ns-kpis-kdcode:
+    name: KPIS Korea Drug Code
+    description: 의약품관리종합정보센터 KD 코드 명명체계
+    exampleBoolean: false
+  ValueSet/krcore-alcohol-use-status-observation-codes:
+    name: KR Core Alcohol Use Status Observation Codes
+    description: KR Core 음주상태 평가 항목 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-alcohol-use-status-observation-values:
+    name: KR Core Alcohol Use Status Observation Values
+    description: KR Core 음주상태 평가 결과 코드집합
+    exampleBoolean: false
+  StructureDefinition/krcore-allergyintolerance:
+    name: KR Core AllergyIntolerance Profile
+    description: >-
+      KR Core AllergyIntolerance Profile은 KR Core Server와 KR Core Client가 진료정보를
+      교류할 때 알레르기 및 불내성 정보를 표현하는 데 사용되며, 이 경우 **가능한 한(SHOULD)** 본 Profile을 준수해야
+      한다.
+
+      알레르기 및 불내성 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  ValueSet/krcore-anesthesia-type-codes:
+    name: KR Core Anesthesia Type Codes
+    description: KR Core 마취 방법 코드집합
+    exampleBoolean: false
+  ActorDefinition/krcore-actordefinition-client:
+    name: KR Core Client
+    description: KR Core Client는 KR Core의 요구사항을 충족하는 FHIR 리소스를 교류하기 위해, 데이터 접근을 요청하는 시스템이다.
+    exampleBoolean: false
+  CapabilityStatement/krcore-capabilitystatement-client:
+    name: KR Core Client CapabilityStatement
+    description: 이 CapabilityStatement는 보건의료데이터 생성(create), 수정(update), 읽기(read),
+      검색(search) 요청을 시작하는 역할을 담당하는 **KR Core Client**에 대한 기본 규칙을 설명한다. KR Core
+      Client가 지원해야 하는 KR Core Profile, RESTful API, 검색 인자(Search Parameter)의 전체
+      목록은 이 CapabilityStatement에 정의되어 있다.
+    exampleBoolean: false
+  ValueSet/krcore-condition-category-codes:
+    name: KR Core Condition Category Codes
+    description: KR Core 진단 및 주호소 범주 코드집합
+    exampleBoolean: false
+  CodeSystem/krcore-condition-category-types:
+    name: KR Core Condition Category Types
+    description: KR Core 진단 및 주호소 범주 코드체계
+    exampleBoolean: false
+  StructureDefinition/krcore-condition-chief-complaint:
+    name: KR Core Condition Profile for Chief Complaint
+    description: >-
+      KR Core Condition Profile for Chief Complaint는 KR Core Server와 KR Core
+      Client가 진료정보를 교류할 때 주호소 정보를 표현하는 데 사용되며, 이 경우 **가능한 한(SHOULD)** 본 Profile을
+      준수해야 한다.
+
+      주호소 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-condition-encounter-diagnosis:
+    name: KR Core Condition Profile for Encounter Diagnosis
+    description: >-
+      KR Core Condition Profile for Encounter Diagnosis는 KR Core Server와 KR Core
+      Client가 진료정보를 교류할 때 진단 정보를 표현하는 데 사용되며, 이 경우 **가능한 한(SHOULD)** 본 Profile을
+      준수해야 한다.
+
+      진단 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  ValueSet/krcore-diagnostic-imaging-codes:
+    name: KR Core Diagnostic Imaging Codes
+    description: KR Core 진단영상검사 코드집합
+    exampleBoolean: false
+  StructureDefinition/krcore-diagnosticreport-diagnostic-imaging:
+    name: KR Core DiagnosticReport Profile for Diagnostic Imaging
+    description: >-
+      KR Core DiagnosticReport Profile for Diagnostic Imaging은 KR Core Server와
+      KR Core Client가 진료정보를 교류할 때 진단영상검사 중 진단보고서 관련 정보를 표현하는 데 사용되며, 이 경우 **가능한
+      한(SHOULD)** 본 Profile을 준수해야 한다.
+
+      진단영상검사 중 진단보고서 관련 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-diagnosticreport-function-tests:
+    name: KR Core DiagnosticReport Profile for Functional Tests
+    description: >-
+      KR Core DiagnosticReport Profile for Functional Tests는 KR Core Server와 KR
+      Core Client가 진료정보를 교류할 때 기능검사 중 진단보고서 관련 정보를 표현하는 데 사용되며, 이 경우 **가능한
+      한(SHOULD)** 본 Profile을 준수해야 한다.
+
+      기능검사 중 진단보고서 관련 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-diagnosticreport-laboratory-results:
+    name: KR Core DiagnosticReport Profile for Laboratory Results
+    description: "**사용 중단(Deprecated)**: 본 Profile은 [KR Core DiagnosticReport
+      Profile for Specimen
+      Results](StructureDefinition-krcore-diagnosticreport-specimen-results.htm\
+      l)로 대체되었다. 기존 구현의 참고를 위해 정의를 유지하며, 신규 구현에서는 [KR Core DiagnosticReport
+      Profile for Specimen
+      Results](StructureDefinition-krcore-diagnosticreport-specimen-results.htm\
+      l)를 사용한다."
+    exampleBoolean: false
+  StructureDefinition/krcore-diagnosticreport-pathology-results:
+    name: KR Core DiagnosticReport Profile for Pathology Results
+    description: "**사용 중단(Deprecated)**: 본 Profile은 [KR Core DiagnosticReport
+      Profile for Specimen
+      Results](StructureDefinition-krcore-diagnosticreport-specimen-results.htm\
+      l)로 대체되었다. 기존 구현의 참고를 위해 정의를 유지하며, 신규 구현에서는 [KR Core DiagnosticReport
+      Profile for Specimen
+      Results](StructureDefinition-krcore-diagnosticreport-specimen-results.htm\
+      l)를 사용한다."
+    exampleBoolean: false
+  StructureDefinition/krcore-diagnosticreport-specimen-results:
+    name: KR Core DiagnosticReport Profile for Specimen Results
+    description: >-
+      KR Core DiagnosticReport Profile for Specimen Results는 KR Core Server와 KR
+      Core Client가 진료정보를 교류할 때 검체검사 중 진단보고서 관련 정보를 표현하는 데 사용되며, 이 경우 **가능한
+      한(SHOULD)** 본 Profile을 준수해야 한다.
+
+      검체검사 중 진단보고서 관련 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+
+
+
+      ※ 참고<br />
+
+      본 Profile은 KR CDI 진단검사 정보와 병리검사 정보를 통합하여 재정의하였다. 항목 간 대응 관계는 [**진단검사·병리검사 항목 통합 및 대응**](StructureDefinition-krcore-diagnosticreport-specimen-results.html#diagnostic-test-item-mapping)을 참고한다.
+    exampleBoolean: false
+  ValueSet/krcore-doctor-qualification-codes:
+    name: KR Core Doctor Qualification Codes
+    description: KR Core 진료의 면허(자격) 종별 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-edi-material-codes:
+    name: KR Core EDI Material Codes
+    description: KR Core EDI 치료재료 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-edi-medication-codes:
+    name: KR Core EDI Medication Codes
+    description: KR Core EDI 약제 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-edi-procedure-codes:
+    name: KR Core EDI Procedure Codes
+    description: KR Core EDI 진료행위 코드집합
+    exampleBoolean: false
+  StructureDefinition/krcore-encounter:
+    name: KR Core Encounter Profile
+    description: >-
+      KR Core Encounter Profile은 KR Core Server와 KR Core Client가 진료정보를 교류할 때,
+      환자와 의사 간의 대면, 접촉, 만남, 혹은 의료 서비스 과정 전체에 대한 시간적·공간적 정보를 표현하는 데 사용되며, 이 경우
+      **가능한 한(SHOULD)** 본 Profile을 준수해야 한다.
+
+      진료 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-healthcare-organization:
+    name: KR Core Healthcare Organization Profile
+    description: >-
+      KR Core Healthcare Organization Profile은 KR Core Server와 KR Core Client가
+      진료정보를 교류할 때 의료기관 정보를 표현하는 데 사용되며, 이 경우 **반드시(SHALL)** 본 Profile을 준수해야 한다.
+
+      본 Profile은 병원, 보건소, 약국 등 건강보험심사평가원에서 요양기관으로 분류한 기관을 표현하기 위해 [KR Core Organization Profile](StructureDefinition-krcore-organization.html)을
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core Organization Profile을 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Organization Profile을 단독으로 적용하는 경우에는 **반드시(SHALL)** 요양기관 외 보건의료 서비스 제공 기관 및 부서 관련 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-imagingstudy:
+    name: KR Core ImagingStudy Profile
+    description: >-
+      KR Core ImagingStudy Profile은 KR Core Server와 KR Core Client가 진료정보를 교류할 때
+      진단영상검사 중 영상검사 관련 정보를 표현하는 데 사용되며, 이 경우 **가능한 한(SHOULD)** 본 Profile을 준수해야
+      한다.
+
+      진단영상검사 중 영상검사 관련 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-immunization-administered-product:
+    name: KR Core Immunization Administered Product Extension
+    description: KR Core Immunization Administered Product Extension은 KR Core
+      Server와 KR Core Client가 진료정보를 교류할 때 예방접종에 사용된 약품 정보를 표현하는데 사용되며, 이 경우
+      **반드시(SHALL)** 본 Extension을 적용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-immunization:
+    name: KR Core Immunization Profile
+    description: >-
+      KR Core Immunization Profile은 KR Core Server와 KR Core Client가 진료정보를 교류할 때
+      예방접종 내역 정보를 표현하는 데 사용되며, 이 경우 **가능한 한(SHOULD)** 본 Profile을 준수해야 한다.
+
+      예방접종 내역 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  ValueSet/krcore-insurance-types-codes:
+    name: KR Core Insurance Types Codes
+    description: KR Core 건강보험유형 구분 코드집합
+    exampleBoolean: false
+  StructureDefinition/krcore-insuranceTypes:
+    name: KR Core Insurance Types Extension
+    description: >-
+      KR Core Insurance Types Extension은 KR Core Server와 KR Core Client가 진료정보를
+      교류할 때 환자의 건강보험유형 정보를 표현하는데 사용되며, 이 경우 **반드시(SHALL)** 본 Extension을 적용한다.
+
+
+      ※ 침고사항
+
+      + 환자의 건강보험유형은 진료 시점에 종속되므로, FHIR Patient 리소스 인스턴스가 아닌 FHIR Encounter 리소스 인스턴스에 본 Extension을 사용한다.
+    exampleBoolean: false
+  ValueSet/krcore-kcd-codes:
+    name: KR Core KCD Codes
+    description: KR Core KCD 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-kcd8-codes:
+    name: KR Core KCD8 Codes
+    description: KR Core KCD-8 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-kcd9-codes:
+    name: KR Core KCD9 Codes
+    description: KR Core KCD-9 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-korea-drug-codes:
+    name: KR Core Korea Drug Codes
+    description: KR Core KD 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-laboratory-codes:
+    name: KR Core Laboratory Codes
+    description: KR Core 검체검사 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-loinc-codes:
+    name: KR Core LOINC Codes
+    description: KR Core LOINC 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-medicaldepartment-codes:
+    name: KR Core Medical Department Codes
+    description: KR Core 의료인 진료과 코드집합
+    exampleBoolean: false
+  StructureDefinition/krcore-medicationIngredient:
+    name: KR Core Medication Ingredient Extension
+    description: >-
+      KR Core Medication Ingredient Extension은 KR Core Server와 KR Core Client가
+      진료정보를 교류할 때 처방정보 내에서 약품 성분명 정보를 표현하는데 사용되며, 이 경우 아래의 조건에 따라 본 Extension을
+      적용한다.
+
+
+      ※ 사용조건
+
+      + [KR Core MedicationRequest Profile](StructureDefinition-krcore-medicationrequest.html)을 적용한 리소스 인스턴스 내에서, `MedicationRequest.medicationCodeableConcept`를 사용하여 약품 제품명을 표현하는 경우에, 
+
+      동일한 리소스 인스턴스 내에서 **반드시(SHALL)** 약품 성분명을 함께 표현해야 하며, 이를 위해 **반드시(SHALL)** 본 Extension을 사용해야 한다.
+
+      + KR Core MedicationRequest Profile을 적용한 리소스 인스턴스가 `MedicationRequest.medicationReference`를 사용하여 약품 제품명과 약품 성분명 정보를 간접적으로 제공한 경우에는, 
+
+      **가능한 한(SHOULD)** 본 Extension을 사용하지 않는다.
+    exampleBoolean: false
+  StructureDefinition/krcore-medication:
+    name: KR Core Medication Profile
+    description: >-
+      KR Core Medication Profile은 KR Core Server와 KR Core Client가 진료정보를 교류할 때 약품
+      자체의 정보를 표현하는 데 사용되며, 이 경우 **가능한 한(SHOULD)** 본 Profile을 준수해야 한다.
+
+      약품 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-medicationrequest:
+    name: KR Core MedicationRequest Profile
+    description: >-
+      KR Core MedicationRequest Profile은 KR Core Server와 KR Core Client가 진료정보를
+      교류할 때 약품 처방 정보를 표현하는 데 사용되며, 이 경우 **가능한 한(SHOULD)** 본 Profile을 준수해야 한다.
+
+      약품 처방 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-observation-function-test:
+    name: KR Core Observation Profile for Functional Test
+    description: >-
+      KR Core Observation Profile for Functional Test는 KR Core Server와 KR Core
+      Client가 진료정보를 교류할 때 기능검사 중 검사 관련 정보를 표현하는 데 사용되며, 이 경우 **가능한 한(SHOULD)** 본
+      Profile을 준수해야 한다.
+
+      기능검사 중 검사 관련 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-observation-laboratory-result:
+    name: KR Core Observation Profile for Laboratory Result
+    description: >-
+      KR Core Observation Profile for Laboratory Result는 KR Core Server와 KR Core
+      Client가 진료정보를 교류할 때 검체검사 중 검사 관련 정보를 표현하는 데 사용되며, 이 경우 **가능한 한(SHOULD)** 본
+      Profile을 준수해야 한다.
+
+      검체검사 중 검사 관련 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-observation-lst-pref:
+    name: KR Core Observation Profile for Life Sustaining Treatment Preference
+    description: >-
+      KR Core Observation Profile for Life Sustaining Treatment Preference는 KR
+      Core Server와 KR Core Client가 진료정보를 교류할 때
+
+      환자의 연명의료 의향 정보를 일관되게 표현하는데 사용되며, 이 경우 **가능한 한(SHOULD)** 본 Profile을 준수해야 한다.
+
+      환자의 연명의료 의향 정보를 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-socialhistory:
+    name: KR Core Observation Profile for Social History
+    description: >-
+      KR Core Observation Profile for Social History는 KR Core Server와 KR Core
+      Client의 진료정보를 교류할 때 
+
+      환자를 대상으로하는 다양한 건강상태평가 중 사회력 평가 정보를 일관되게 표현하는데 사용되며, 이 경우 **반드시(SHALL)** 본 Profile을 준수해야 한다.
+
+      단, 아래의 목록에 해당하는 사회력 정보는 본 Profile을 상속하여 정의한 세부 Profile들을 **반드시(SHALL)** 적용해야 한다.
+
+      아래의 세부 Profile들을 만족하는 FHIR 리소스 인스턴스는 자동적으로 본 Profile을 만족한다.
+
+
+      + 건강상태평가 중 사회력 평가 정보별 세부 Profile 목록
+        + 음주상태 - [KR Core Observation Profile for Social History: Alcohol Use Status](StructureDefinition-krcore-alcoholusestatus.html)
+        + 흡연상태 - [KR Core Observation Profile for Social History: Smoking Status](StructureDefinition-krcore-smokingstatus.html)
+
+
+      ※ 주의사항
+
+      + KR Core Observation Profile for Social History를 단독으로 적용하는 경우에는 **반드시(SHALL)** 음주상태 평가, 흡연상태 평가 외 사회력 평가 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-alcoholusestatus:
+    name: "KR Core Observation Profile for Social History: Alcohol Use Status"
+    description: >-
+      본 Profile은 환자를 대상으로 평가한 음주상태를 표현하기 위해 [KR Core Observation Profile for
+      Social History](StructureDefinition-krcore-socialhistory.html)를
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core Observation Profile for Social History를 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Observation Profile for Social History를 단독으로 적용하는 경우에는 **반드시(SHALL)** 음주상태 평가, 흡연상태 평가 외 사회력 평가 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-smokingstatus:
+    name: "KR Core Observation Profile for Social History: Smoking Status"
+    description: >-
+      본 Profile은 환자를 대상으로 평가한 흡연상태를 표현하기 위해 [KR Core Observation Profile for
+      Social History](StructureDefinition-krcore-socialhistory.html)를
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core Observation Profile for Social History를 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Observation Profile for Social History를 단독으로 적용하는 경우에는 **반드시(SHALL)** 음주상태 평가, 흡연상태 평가 외 사회력 평가 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-vitalsigns:
+    name: KR Core Observation Profile for Vital Signs
+    description: >-
+      KR Core Observation Profile for Vital Signs는 KR Core Server와 KR Core
+      Client의 진료정보를 교류할 때 
+
+      환자를 대상으로하는 다양한 활력징후 및 신체 계측 정보를 일관되게 표현하는데 사용되며, 이 경우 **반드시(SHALL)** 본 Profile을 준수해야 한다.
+
+      단, 아래의 목록에 해당하는 활력징후 및 신체 계측 정보는 본 Profile을 상속하여 정의한 세부 Profile들을 **반드시(SHALL)** 적용해야 한다.
+
+      아래의 세부 Profile들을 만족하는 FHIR 리소스 인스턴스는 자동적으로 본 Profile을 만족한다.
+
+
+      + 활력징후 및 신체 계측 정보별 세부 Profile 목록
+        + 수축기 혈압 및 이완기 혈압 - [KR Core Observation Profile for Vital Signs: Blood Pressure](StructureDefinition-krcore-bloodpressure.html)
+        + 키 - [KR Core Observation Profile for Vital Signs: Body Height](StructureDefinition-krcore-bodyheight.html)
+        + 체온 - [KR Core Observation Profile for Vital Signs: Body Temperature](StructureDefinition-krcore-bodytemperature.html)
+        + 몸무게 - [KR Core Observation Profile for Vital Signs: Body Weight](StructureDefinition-krcore-bodyweight.html)
+        + 맥박수 - [KR Core Observation Profile for Vital Signs: Heart Rate](StructureDefinition-krcore-heartrate.html)
+        + 산소포화도 - [KR Core Observation Profile for Vital Signs: Pulse Oximetry](StructureDefinition-krcore-pulseoximetry.html)
+        + 호흡수 - [KR Core Observation Profile for Vital Signs: Respiratory Rate](StructureDefinition-krcore-respiratoryrate.html)
+
+
+      ※ 주의사항
+
+      + KR Core Observation Profile for Vital Signs를 단독으로 적용하는 경우에는 **반드시(SHALL)** 수축기 혈압 및 이완기 혈압, 키, 체온, 몸무게, 맥박수, 산소포화도, 호흡수 외 활력징후 및 신체 계측 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-bloodpressure:
+    name: "KR Core Observation Profile for Vital Signs: Blood Pressure"
+    description: >-
+      본 Profile은 환자를 대상으로 측정한 수축기 혈압 및 이완기 혈압을 표현하기 위해 [KR Core Observation
+      Profile for Vital Signs](StructureDefinition-krcore-vitalsigns.html)를
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core Observation Profile for Vital Signs를 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Observation Profile for Vital Signs를 단독으로 적용하는 경우에는 **반드시(SHALL)** 수축기 혈압 및 이완기 혈압, 키, 체온, 몸무게, 맥박수, 산소포화도, 호흡수 외 활력징후 및 신체 계측 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-bodyheight:
+    name: "KR Core Observation Profile for Vital Signs: Body Height"
+    description: >-
+      본 Profile은 환자를 대상으로 측정한 키를 표현하기 위해 [KR Core Observation Profile for Vital
+      Signs](StructureDefinition-krcore-vitalsigns.html)를
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core Observation Profile for Vital Signs를 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Observation Profile for Vital Signs를 단독으로 적용하는 경우에는 **반드시(SHALL)** 수축기 혈압 및 이완기 혈압, 키, 체온, 몸무게, 맥박수, 산소포화도, 호흡수 외 활력징후 및 신체 계측 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-bodytemperature:
+    name: "KR Core Observation Profile for Vital Signs: Body Temperature"
+    description: >-
+      본 Profile은 환자를 대상으로 측정한 체온을 표현하기 위해 [KR Core Observation Profile for Vital
+      Signs](StructureDefinition-krcore-vitalsigns.html)를
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core Observation Profile for Vital Signs를 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Observation Profile for Vital Signs를 단독으로 적용하는 경우에는 **반드시(SHALL)** 수축기 혈압 및 이완기 혈압, 키, 체온, 몸무게, 맥박수, 산소포화도, 호흡수 외 활력징후 및 신체 계측 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-bodyweight:
+    name: "KR Core Observation Profile for Vital Signs: Body Weight"
+    description: >-
+      본 Profile은 환자를 대상으로 측정한 몸무게를 표현하기 위해 [KR Core Observation Profile for
+      Vital Signs](StructureDefinition-krcore-vitalsigns.html)를
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core Observation Profile for Vital Signs를 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Observation Profile for Vital Signs를 단독으로 적용하는 경우에는 **반드시(SHALL)** 수축기 혈압 및 이완기 혈압, 키, 체온, 몸무게, 맥박수, 산소포화도, 호흡수 외 활력징후 및 신체 계측 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-heartrate:
+    name: "KR Core Observation Profile for Vital Signs: Heart Rate"
+    description: >-
+      본 Profile은 환자를 대상으로 측정한 맥박수를 표현하기 위해 [KR Core Observation Profile for
+      Vital Signs](StructureDefinition-krcore-vitalsigns.html)를
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core Observation Profile for Vital Signs를 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Observation Profile for Vital Signs를 단독으로 적용하는 경우에는 **반드시(SHALL)** 수축기 혈압 및 이완기 혈압, 키, 체온, 몸무게, 맥박수, 산소포화도, 호흡수 외 활력징후 및 신체 계측 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-pulseoximetry:
+    name: "KR Core Observation Profile for Vital Signs: Pulse Oximetry"
+    description: >-
+      본 Profile은 환자를 대상으로 측정한 산소포화도를 표현하기 위해 [KR Core Observation Profile for
+      Vital Signs](StructureDefinition-krcore-vitalsigns.html)를
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core Observation Profile for Vital Signs를 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Observation Profile for Vital Signs를 단독으로 적용하는 경우에는 **반드시(SHALL)** 수축기 혈압 및 이완기 혈압, 키, 체온, 몸무게, 맥박수, 산소포화도, 호흡수 외 활력징후 및 신체 계측 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-respiratoryrate:
+    name: "KR Core Observation Profile for Vital Signs: Respiratory Rate"
+    description: >-
+      본 Profile은 환자를 대상으로 측정한 호흡수를 표현하기 위해 [KR Core Observation Profile for
+      Vital Signs](StructureDefinition-krcore-vitalsigns.html)를
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core Observation Profile for Vital Signs를 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Observation Profile for Vital Signs를 단독으로 적용하는 경우에는 **반드시(SHALL)** 수축기 혈압 및 이완기 혈압, 키, 체온, 몸무게, 맥박수, 산소포화도, 호흡수 외 활력징후 및 신체 계측 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-organization:
+    name: KR Core Organization Profile
+    description: >-
+      KR Core Organization Profile은 KR Core Server와 KR Core Client의 진료정보 교류 과정에
+      참여하는
+
+      다양한 기관 및 부서를 일관되게 표현하는데 사용되며, 이 경우 **반드시(SHALL)** 본 Profile을 준수해야 한다.
+
+      임상 행위, 진료 흐름, 환자 정보 처리, 의료 데이터 관리에 공식적으로 참여하는 모든 조직 단위를 표현하는데 이 Profile을 적용할 수 있다.
+
+      단, 병원, 보건소, 약국 등 건강보험심사평가원에서 요양기관으로 분류한 기관을 표현하기 위해서는 본 Profile을 상속하여 정의한
+
+      [KR Core Healthcare Organization Profile](StructureDefinition-krcore-healthcare-organization.html)을
+
+      **반드시(SHALL)** 적용해야 한다. KR Core Healthcare Organization Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 본 Profile을 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Organization Profile을 단독으로 적용하는 경우에는 **반드시(SHALL)** 요양기관 외 보건의료 서비스 제공 기관 및 부서 관련 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  ValueSet/krcore-healthcare-organization-type-codes:
+    name: KR Core Organization Type Codes
+    description: KR Core 요양기관 종별 구분 코드집합
+    exampleBoolean: false
+  StructureDefinition/krcore-patient:
+    name: KR Core Patient Profile
+    description: KR Core Patient Profile은 KR Core Server와 KR Core Client가 진료정보를 교류할
+      때 환자 정보를 표현하는 데 사용되며, 이 경우 **반드시(SHALL)** 본 Profile을 준수해야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-practitioner:
+    name: KR Core Practitioner Profile
+    description: >-
+      KR Core Practitioner Profile은 KR Core Server와 KR Core Client가 진료정보를 교류할 때
+      보건의료 환경에서 실질적으로 진료 과정에 참여하는
+
+      다양한 인력을 일관되게 표현하는데 사용되며, 이 경우 **반드시(SHALL)** 본 Profile을 준수해야 한다.
+
+      임상 행위, 진료 흐름, 환자 정보 처리, 의료 데이터 관리에 공식적으로 참여하는 모든 인력을 표현하는데 이 Profile을 적용할 수 있다.
+
+      단, 의료법에 따라 자격이 부여된 의사(Medical Doctor)를 표현하기 위해서는 본 Profile을 상속하여 정의한
+
+      [KR Core Practitioner Profile for Medical Doctor](StructureDefinition-krcore-medical-doctor.html)를
+
+      **반드시(SHALL)** 적용해야 한다. KR Core Practitioner Profile for Medical Doctor를 만족하는 FHIR 리소스 인스턴스는 자동적으로 본 Profile을 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Practitioner Profile을 단독으로 적용하는 경우에는 **반드시(SHALL)** 의사 외 보건의료 서비스 관련자 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-medical-doctor:
+    name: KR Core Practitioner Profile for Medical Doctor
+    description: >-
+      KR Core Practitioner Profile for Medical Doctor는 KR Core Server와 KR Core
+      Client가 진료정보를 교류할 때 진료의 정보를 표현하는 데 사용되며, 이 경우 **반드시(SHALL)** 본 Profile을
+      준수해야 한다.
+
+      본 Profile은 의료법에 따라 자격이 부여된 의사(Medical Doctor)를 표현하기 위해 [KR Core Practitioner Profile](StructureDefinition-krcore-practitioner.html)을
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core Practitioner Profile을 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core Practitioner Profile을 단독으로 적용하는 경우에는 **반드시(SHALL)** 의사 외 보건의료 서비스 관련자 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-practitioner-role:
+    name: KR Core PractitionerRole Profile
+    description: >-
+      KR Core PractitionerRole Profile은 KR Core Server와 KR Core Client가 진료정보를
+      교류할 때 보건의료 환경에서 실질적으로 진료 과정에 참여하는
+
+      다양한 인력의 역할을 일관되게 표현하는데 사용되며, 이 경우 **반드시(SHALL)** 본 Profile을 준수해야 한다.
+
+      임상 행위, 진료 흐름, 환자 정보 처리, 의료 데이터 관리에 공식적으로 참여하는 모든 인력의 역할을 표현하는데 이 Profile을 적용할 수 있다.
+
+      단, 의료법에 따라 자격이 부여된 의사(Medical Doctor)의 역할을 표현하기 위해서는 본 Profile을 상속하여 정의한
+
+      [KR Core PractitionerRole Profile for Medical Doctor](StructureDefinition-krcore-medical-doctor-role.html)를
+
+      **반드시(SHALL)** 적용해야 한다. KR Core PractitionerRole Profile for Medical Doctor를 만족하는 FHIR 리소스 인스턴스는 자동적으로 본 Profile을 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core PractitionerRole Profile을 단독으로 적용하는 경우에는 **반드시(SHALL)** 의사 외 보건의료 서비스 관련자의 역할 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-medical-doctor-role:
+    name: KR Core PractitionerRole Profile for Medical Doctor
+    description: >-
+      KR Core PractitionerRole Profile for Medical Doctor는 KR Core Server와 KR
+      Core Client가 진료정보를 교류할 때 진료의의 역할 정보를 표현하는 데 사용되며, 이 경우 **반드시(SHALL)** 본
+      Profile을 준수해야 한다.
+
+      본 Profile은 의료법에 따라 자격이 부여된 의사(Medical Doctor)의 역할을 표현하기 위해 [KR Core PractitionerRole Profile](StructureDefinition-krcore-practitioner-role.html)을
+
+      상속하여 정의하였으며, 본 Profile을 만족하는 FHIR 리소스 인스턴스는 자동적으로 KR Core PractitionerRole Profile을 만족한다.
+
+
+
+      ※ 주의사항
+
+      + KR Core PractitionerRole Profile을 단독으로 적용하는 경우에는 **반드시(SHALL)** 의사 외 보건의료 서비스 관련자의 역할 정보를 표현하기 위한 목적으로만 한정하여 사용한다.
+    exampleBoolean: false
+  ValueSet/krcore-procedure-category-codes:
+    name: KR Core Procedure Category Codes
+    description: KR Core Procedure Category 코드집합
+    exampleBoolean: false
+  CodeSystem/krcore-procedure-category-types:
+    name: KR Core Procedure Category Types
+    description: KR Core 수술 및 처치 범주 코드체계
+    exampleBoolean: false
+  ValueSet/krcore-procedure-codes:
+    name: KR Core Procedure Codes
+    description: KR Core 진료행위 코드집합
+    exampleBoolean: false
+  StructureDefinition/krcore-procedure:
+    name: KR Core Procedure Profile
+    description: >-
+      KR Core Procedure Profile은 KR Core Server와 KR Core Client가 진료정보를 교류할 때 수술,
+      처치 그리고 마취 정보를 표현하는 데 사용되며, 이 경우 **가능한 한(SHOULD)** 본 Profile을 준수해야 한다.
+
+      진료 행위 정보 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  StructureDefinition/krcore-roadNameAddress:
+    name: KR Core Road Name Address Extension
+    description: KR Core Road Name Address Extension은 KR Core Server와 KR Core
+      Client가 진료정보를 교류할 때 한국의 도로명 주소 정보를 표현하는데 사용되며, 이 경우 **가능한 한(SHOULD)** 본
+      Extension을 적용한다.
+    exampleBoolean: false
+  SearchParameter/krcore-sp-allergyintolerance-category:
+    name: KR Core SearchParameter AllergyIntolerance Category
+    description: 알레르기 및 불내성 원인구분
+    exampleBoolean: false
+  SearchParameter/krcore-sp-allergyintolerance-clinical-status:
+    name: KR Core SearchParameter AllergyIntolerance Clinical Status
+    description: "알레르기 및 불내성 상태: active \\| inactive \\| resolved"
+    exampleBoolean: false
+  SearchParameter/krcore-sp-allergyintolerance-code:
+    name: KR Core SearchParameter AllergyIntolerance Code
+    description: 원인물질 등 알레르기 및 불내성 반응 코드
+    exampleBoolean: false
+  SearchParameter/krcore-sp-allergyintolerance-manifestation:
+    name: KR Core SearchParameter AllergyIntolerance Manifestation
+    description: 알레르기 및 불내성 증상
+    exampleBoolean: false
+  SearchParameter/krcore-sp-allergyintolerance-onset:
+    name: KR Core SearchParameter AllergyIntolerance Onset
+    description: 알레르기 및 불내성 발생일 또는 개별 증상 발생일
+    exampleBoolean: false
+  SearchParameter/krcore-sp-allergyintolerance-patient:
+    name: KR Core SearchParameter AllergyIntolerance Patient
+    description: 알레르기 및 불내성 정보의 대상 환자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-condition-clinical-status:
+    name: KR Core SearchParameter Clinical Status
+    description: "진단 및 주호소 임상적 상태: active \\| recurrence \\| relapse \\| inactive
+      \\| remission \\| resolved"
+    exampleBoolean: false
+  SearchParameter/krcore-sp-condition-category:
+    name: KR Core SearchParameter Condition Category
+    description: 진단 및 주호소 범주
+    exampleBoolean: false
+  SearchParameter/krcore-sp-condition-code:
+    name: KR Core SearchParameter Condition Code
+    description: 진단 및 주호소 상태를 식별하는 코드
+    exampleBoolean: false
+  SearchParameter/krcore-sp-condition-encounter:
+    name: KR Core SearchParameter Condition Encounter
+    description: 진단 및 주호소 상태가 속한 수진
+    exampleBoolean: false
+  SearchParameter/krcore-sp-condition-onset-date:
+    name: KR Core SearchParameter Condition Onset Date
+    description: 진단 및 주호소 발생일자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-condition-patient:
+    name: KR Core SearchParameter Condition Patient
+    description: 진단 및 주호소 상태의 대상
+    exampleBoolean: false
+  SearchParameter/krcore-sp-condition-recorded-date:
+    name: KR Core SearchParameter Condition Recorded Date
+    description: 진단 및 주호소 최초 기록일자 또는 진단일자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-diagnosticreport-category:
+    name: KR Core SearchParameter DiagnosticReport Category
+    description: 진단보고서 범주
+    exampleBoolean: false
+  SearchParameter/krcore-sp-diagnosticreport-code:
+    name: KR Core SearchParameter DiagnosticReport Code
+    description: 진단보고서 항목을 식별하는 코드
+    exampleBoolean: false
+  SearchParameter/krcore-sp-diagnosticreport-issued:
+    name: KR Core SearchParameter DiagnosticReport Issued
+    description: 진단 보고 일시
+    exampleBoolean: false
+  SearchParameter/krcore-sp-diagnosticreport-patient:
+    name: KR Core SearchParameter DiagnosticReport Patient
+    description: 진단보고서 대상 환자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-diagnosticreport-performer:
+    name: KR Core SearchParameter DiagnosticReport Performer
+    description: 진단 책임자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-diagnosticreport-request-date:
+    name: KR Core SearchParameter DiagnosticReport Request Date
+    description: 진단을 위한 검사 의뢰일
+    exampleBoolean: false
+  SearchParameter/krcore-sp-diagnosticreport-result:
+    name: KR Core SearchParameter DiagnosticReport Result
+    description: 진단보고를 위한 검사 결과
+    exampleBoolean: false
+  SearchParameter/krcore-sp-diagnosticreport-specimen:
+    name: KR Core SearchParameter DiagnosticReport Specimen
+    description: 본 진단보고에 사용된 검체
+    exampleBoolean: false
+  SearchParameter/krcore-sp-diagnosticreport-status:
+    name: KR Core SearchParameter DiagnosticReport Status
+    description: 진단보고서 상태
+    exampleBoolean: false
+  SearchParameter/krcore-sp-diagnosticreport-study:
+    name: KR Core SearchParameter DiagnosticReport Study
+    description: 진단보고를 위한 진단영상
+    exampleBoolean: false
+  SearchParameter/krcore-sp-encounter-class:
+    name: KR Core SearchParameter Encounter Class
+    description: 진료 구분
+    exampleBoolean: false
+  SearchParameter/krcore-sp-encounter-date:
+    name: KR Core SearchParameter Encounter Date
+    description: 내원 기간 내 날짜
+    exampleBoolean: false
+  SearchParameter/krcore-sp-encounter-participant:
+    name: KR Core SearchParameter Encounter Participant
+    description: 내원 참여 의료인
+    exampleBoolean: false
+  SearchParameter/krcore-sp-encounter-patient:
+    name: KR Core SearchParameter Encounter Patient
+    description: 내원 환자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-encounter-service-provider:
+    name: KR Core SearchParameter Encounter Service Provider
+    description: 내원 기관
+    exampleBoolean: false
+  SearchParameter/krcore-sp-encounter-status:
+    name: KR Core SearchParameter Encounter Status
+    description: "내원 상태: planned \\| arrived \\| triaged \\| in-progress \\| onleave
+      \\| finished \\| cancelled \\+"
+    exampleBoolean: false
+  SearchParameter/krcore-sp-imagingstudy-modality:
+    name: KR Core SearchParameter ImagingStudy Modality
+    description: DICOM 촬영 장비
+    exampleBoolean: false
+  SearchParameter/krcore-sp-imagingstudy-patient:
+    name: KR Core SearchParameter ImagingStudy Patient
+    description: 진단영상 대상 환자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-imagingstudy-series:
+    name: KR Core SearchParameter ImagingStudy Series
+    description: DICOM Series UID
+    exampleBoolean: false
+  SearchParameter/krcore-sp-imagingstudy-started:
+    name: KR Core SearchParameter ImagingStudy Started
+    description: 진단영상 촬영 시작 날짜
+    exampleBoolean: false
+  SearchParameter/krcore-sp-imagingstudy-status:
+    name: KR Core SearchParameter ImagingStudy Status
+    description: 진단영상 상태
+    exampleBoolean: false
+  SearchParameter/krcore-sp-immunization-date:
+    name: KR Core SearchParameter Immunization Date
+    description: 예방 접종 일시
+    exampleBoolean: false
+  SearchParameter/krcore-sp-immunization-dose-number:
+    name: KR Core SearchParameter Immunization Dose Number
+    description: 예방 접종 차수
+    exampleBoolean: false
+  SearchParameter/krcore-sp-immunization-patient:
+    name: KR Core SearchParameter Immunization Patient
+    description: 예방 접종 대상
+    exampleBoolean: false
+  SearchParameter/krcore-sp-immunization-status:
+    name: KR Core SearchParameter Immunization Status
+    description: 예방 접종 상태
+    exampleBoolean: false
+  SearchParameter/krcore-sp-immunization-vaccine-code:
+    name: KR Core SearchParameter Immunization Vaccine Code
+    description: 예방접종 식별 코드
+    exampleBoolean: false
+  SearchParameter/krcore-sp-encounter-insurance-type:
+    name: KR Core SearchParameter Insurance Type
+    description: 환자의 건강보험유형
+    exampleBoolean: false
+  SearchParameter/krcore-sp-medication-code:
+    name: KR Core SearchParameter Medication Code
+    description: 약품제품명
+    exampleBoolean: false
+  SearchParameter/krcore-sp-medication-ingredient-code:
+    name: KR Core SearchParameter Medication Ingredient Code
+    description: 약품성분명
+    exampleBoolean: false
+  SearchParameter/krcore-sp-medicationrequest-authoredon:
+    name: KR Core SearchParameter MedicationRequest AuthoredOn
+    description: 약물 처방 일시
+    exampleBoolean: false
+  SearchParameter/krcore-sp-medicationrequest-code:
+    name: KR Core SearchParameter MedicationRequest Code
+    description: 처방한 약물
+    exampleBoolean: false
+  SearchParameter/krcore-sp-medicationrequest-ingredient-code:
+    name: KR Core SearchParameter MedicationRequest Ingredient Code
+    description: 약품성분명
+    exampleBoolean: false
+  SearchParameter/krcore-sp-medicationrequest-intent:
+    name: KR Core SearchParameter MedicationRequest Intent
+    description: 약물 처방 의도
+    exampleBoolean: false
+  SearchParameter/krcore-sp-medicationrequest-medication:
+    name: KR Core SearchParameter MedicationRequest Medication
+    description: 처방한 약물
+    exampleBoolean: false
+  SearchParameter/krcore-sp-medicationrequest-patient:
+    name: KR Core SearchParameter MedicationRequest Patient
+    description: 약물 처방 대상
+    exampleBoolean: false
+  SearchParameter/krcore-sp-medicationrequest-status:
+    name: KR Core SearchParameter MedicationRequest Status
+    description: 약물 처방 진행 상태
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-category:
+    name: KR Core SearchParameter Observation Category
+    description: 관찰 및 측정 범주
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-code:
+    name: KR Core SearchParameter Observation Code
+    description: 관찰 및 측정의 유형
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-code-value-concept:
+    name: KR Core SearchParameter Observation Code and Value (Concept)
+    description: 관찰 및 측정의 유형과 CodeableConcept 자료형으로 표현된 측정값 쌍
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-code-value-date:
+    name: KR Core SearchParameter Observation Code and Value (Date)
+    description: 관찰 및 측정의 유형과 date/time 자료형으로 표현된 측정값 쌍
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-code-value-quantity:
+    name: KR Core SearchParameter Observation Code and Value (Quantity)
+    description: 관찰 및 측정의 유형과 quantity 자료형으로 표현된 측정값 쌍
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-code-value-string:
+    name: KR Core SearchParameter Observation Code and Value (String)
+    description: 관찰 및 측정의 유형과 string 자료형으로 표현된 측정값 쌍
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-component-code:
+    name: KR Core SearchParameter Observation Componenet Code
+    description: 세부 관찰 및 측정의 유형
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-component-code-value-concept:
+    name: KR Core SearchParameter Observation Component Code and Value (Concept)
+    description: 세부 관찰 및 측정의 유형과 CodeableConcept 자료형으로 표현된 세부 관찰 및 측정값 쌍
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-component-code-value-quantity:
+    name: KR Core SearchParameter Observation Component Code and Value (Quantity)
+    description: 세부 관찰 및 측정의 유형과 Quantity 자료형으로 표현된 세부 관찰 및 측정값 쌍
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-component-data-absent-reason:
+    name: KR Core SearchParameter Observation Component Data Absent Reason
+    description: 세부 관찰 및 측정 결과(Observation.component.value[x]) 부재 사유
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-component-value-concept:
+    name: KR Core SearchParameter Observation Component Value (Concept)
+    description: CodeableConcept 자료형으로 표현된 세부 관찰 및 측정값
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-component-value-quantity:
+    name: KR Core SearchParameter Observation Component Value (Quantity)
+    description: Quantity 또는 SampledData 자료형으로 표현된 세부 관찰 및 측정값
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-data-absent-reason:
+    name: KR Core SearchParameter Observation Data Absent Reason
+    description: 관찰 및 측정 결과(Observation.value[x]) 부재 사유
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-date:
+    name: KR Core SearchParameter Observation Date
+    description: 관찰 및 측정 일시
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-issued:
+    name: KR Core SearchParameter Observation Issued
+    description: 관찰 및 측정 보고 일시
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-patient:
+    name: KR Core SearchParameter Observation Patient
+    description: 관찰 및 측정 대상 환자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-performer:
+    name: KR Core SearchParameter Observation Performer
+    description: 관찰 및 측정 책임자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-specimen:
+    name: KR Core SearchParameter Observation Specimen
+    description: 본 관찰 및 측정에 사용된 검체
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-status:
+    name: KR Core SearchParameter Observation Status
+    description: 관찰 및 측정 진행 상태
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-value-concept:
+    name: KR Core SearchParameter Observation Value (Concept)
+    description: CodeableConcept 자료형으로 표현된 측정값
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-value-date:
+    name: KR Core SearchParameter Observation Value (Date)
+    description: dateTime 또는 Period 자료형으로 표현된 측정값
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-value-quantity:
+    name: KR Core SearchParameter Observation Value (Quantity)
+    description: Quantity 또는 SampledData 자료형으로 표현된 측정값
+    exampleBoolean: false
+  SearchParameter/krcore-sp-observation-value-string:
+    name: KR Core SearchParameter Observation Value (String)
+    description: string 자료형 또는 CodeableConcept 자료형 내 text로 표현된 측정값
+    exampleBoolean: false
+  SearchParameter/krcore-sp-organization-address:
+    name: KR Core SearchParameter Organization Address
+    description: 한국 도로명 주소를 포함한 기관 주소 검색
+    exampleBoolean: false
+  SearchParameter/krcore-sp-organization-identifier:
+    name: KR Core SearchParameter Organization Identifier
+    description: 기관 식별자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-organization-name:
+    name: KR Core SearchParameter Organization Name
+    description: 기관 명칭
+    exampleBoolean: false
+  SearchParameter/krcore-sp-organization-telecom:
+    name: KR Core SearchParameter Organization Telecom
+    description: 기관 연락처
+    exampleBoolean: false
+  SearchParameter/krcore-sp-organization-type:
+    name: KR Core SearchParameter Organization Type
+    description: 기관 유형
+    exampleBoolean: false
+  SearchParameter/krcore-sp-patient-address:
+    name: KR Core SearchParameter Patient Address
+    description: 한국 도로명 주소를 포함한 환자 주소 검색
+    exampleBoolean: false
+  SearchParameter/krcore-sp-patient-birthdate:
+    name: KR Core SearchParameter Patient Birthdate
+    description: 환자의 생일
+    exampleBoolean: false
+  SearchParameter/krcore-sp-patient-gender:
+    name: KR Core SearchParameter Patient Gender
+    description: 환자의 성별
+    exampleBoolean: false
+  SearchParameter/krcore-sp-patient-id:
+    name: KR Core SearchParameter Patient Id
+    description: 본 리소스 인스턴스의 논리적 ID
+    exampleBoolean: false
+  SearchParameter/krcore-sp-patient-identifier:
+    name: KR Core SearchParameter Patient Identifier
+    description: 환자의 식별자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-patient-name:
+    name: KR Core SearchParameter Patient Name
+    description: 환자의 성명을 구성하는 성, 이름 등의 요소 중 일치하는 문자열
+    exampleBoolean: false
+  SearchParameter/krcore-sp-patient-telecom:
+    name: KR Core SearchParameter Patient Telecom
+    description: 환자의 연락처
+    exampleBoolean: false
+  SearchParameter/krcore-sp-practitioner-code:
+    name: KR Core SearchParameter Practitioner Code
+    description: 의료인 면허 및 자격증 유형
+    exampleBoolean: false
+  SearchParameter/krcore-sp-practitioner-id:
+    name: KR Core SearchParameter Practitioner Id
+    description: 본 리소스 인스턴스의 논리적 ID
+    exampleBoolean: false
+  SearchParameter/krcore-sp-practitioner-identifier:
+    name: KR Core SearchParameter Practitioner Identifier
+    description: 의료인 식별자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-practitioner-name:
+    name: KR Core SearchParameter Practitioner Name
+    description: 의료인의 성명을 구성하는 성, 이름 등의 요소 중 일치하는 문자열
+    exampleBoolean: false
+  SearchParameter/krcore-sp-practitionerrole-organization:
+    name: KR Core SearchParameter PractitionerRole Organization
+    description: 의료인 소속 기관
+    exampleBoolean: false
+  SearchParameter/krcore-sp-practitionerrole-practitioner:
+    name: KR Core SearchParameter PractitionerRole Practitioner
+    description: 의료인 인적사항
+    exampleBoolean: false
+  SearchParameter/krcore-sp-practitionerrole-role:
+    name: KR Core SearchParameter PractitionerRole Role
+    description: 의료인 역할
+    exampleBoolean: false
+  SearchParameter/krcore-sp-practitionerrole-specialty:
+    name: KR Core SearchParameter PractitionerRole Specialty
+    description: 의료인 진료과목 코드
+    exampleBoolean: false
+  SearchParameter/krcore-sp-procedure-category:
+    name: KR Core SearchParameter Procedure Category
+    description: 수술 및 처치 범주
+    exampleBoolean: false
+  SearchParameter/krcore-sp-procedure-code:
+    name: KR Core SearchParameter Procedure Code
+    description: 수술 및 처치 식별 코드
+    exampleBoolean: false
+  SearchParameter/krcore-sp-procedure-date:
+    name: KR Core SearchParameter Procedure Date
+    description: 수술 및 처치 수행 일시
+    exampleBoolean: false
+  SearchParameter/krcore-sp-procedure-patient:
+    name: KR Core SearchParameter Procedure Patient
+    description: 수술 및 처치 대상 환자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-procedure-status:
+    name: KR Core SearchParameter Procedure Status
+    description: "수술 및 처치 상태:\tpreparation \\| in-progress \\| not-done \\| on-hold
+      \\| stopped \\| completed \\| entered-in-error \\| unknown"
+    exampleBoolean: false
+  SearchParameter/krcore-sp-specimen-bodysite:
+    name: KR Core SearchParameter Specimen BodySite
+    description: 검체 채취 부위
+    exampleBoolean: false
+  SearchParameter/krcore-sp-specimen-identifier:
+    name: KR Core SearchParameter Specimen Identifier
+    description: 검체의 검사실 외부 식별자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-specimen-patient:
+    name: KR Core SearchParameter Specimen Patient
+    description: 검체 채취 대상 환자
+    exampleBoolean: false
+  SearchParameter/krcore-sp-specimen-type:
+    name: KR Core SearchParameter Specimen Type
+    description: 검체 유형
+    exampleBoolean: false
+  ActorDefinition/krcore-actordefinition-server:
+    name: KR Core Server
+    description: KR Core Server는 KR Core Client(KR Core 요청자)의 요청에 따라, KR Core
+      Profile을 준수하는 FHIR 리소스를 제공하는 시스템이다.
+    exampleBoolean: false
+  CapabilityStatement/krcore-capabilitystatement-server:
+    name: KR Core Server CapabilityStatement
+    description: 이 CapabilityStatement는 보건의료데이터 생성(create), 수정(update), 읽기(read),
+      검색(search) 요청에 응답하는 역할을 담당하는 **KR Core Server**에 대한 기본 규칙을 설명한다. KR Core
+      Server가 지원해야 하는 하는 KR Core Profile, RESTful API, 검색 인자(Search Parameter)의
+      전체 목록은 이 CapabilityStatement에 정의되어 있다.
+    exampleBoolean: false
+  ValueSet/krcore-smoking-status-observation-codes:
+    name: KR Core Smoking Status Observation Codes
+    description: KR Core 흡연상태 평가 항목 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-smoking-status-observation-values:
+    name: KR Core Smoking Status Observation Values
+    description: KR Core 흡연상태 평가 결과 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-snomed-ct-codes:
+    name: KR Core SNOMED CT Codes
+    description: KR Core SNOMED CT 코드집합
+    exampleBoolean: false
+  StructureDefinition/krcore-specimen:
+    name: KR Core Specimen Profile
+    description: >-
+      KR Core Specimen Profile은 KR Core Server와 KR Core Client가 진료정보를 교류할 때 검체
+      정보를 표현하는 데 사용되며, 이 경우 **가능한 한(SHOULD)** 본 Profile을 준수해야 한다.
+
+      검체 정보 표현할 때 본 Profile을 적용하지 않을 수 있는 경우는 특수한 상황에 한정된다. 이 경우 반드시 해당 진료정보교류 도메인 내에서 사전 합의가 이루어져야 한다.
+    exampleBoolean: false
+  ValueSet/krcore-specimen-type-codes:
+    name: KR Core Specimen Type Codes
+    description: KR Core 검체 종류 항목값 코드집합
+    exampleBoolean: false
+  ValueSet/krcore-specimen-based-test-category-codes:
+    name: KR Core Specimen-Based Test Category Codes
+    description: KR Core 검체검사 진단보고서 범주 코드집합
+    exampleBoolean: false
+  StructureDefinition/krcore-testRequestDateTime:
+    name: KR Core Test Request DateTime Extension
+    description: >-
+      KR Core Test Request DateTime Extension은 KR Core Server와 KR Core Client가
+      진료정보를 교류할 때 검사의뢰일 정보를 표현하는데 사용되며, 이 경우 아래의 조건에 따라 본 Extension을 적용한다.
+
+
+      ※ 사용조건
+
+      + [KR Core DiagnosticReport Profile for Functional Tests](StructureDefinition-krcore-diagnosticreport-function-tests.html)를 적용한 리소스 인스턴스는 **반드시(SHALL)** 본 Extension을 사용해서 기능검사 일자를 표현한다.
+
+      + 그 외 FHIR Diagnostic 리소스 인스턴스 내에 검사의뢰일 또는 검사일 정보를 표현하는 경우, **가능한 한(SHOULD)** 본 Extension을 사용한다.
+    exampleBoolean: false
+  ValueSet/krcore-vcnt-type-codes:
+    name: KR Core Vaccination Type Codes
+    description: KR Core 예방접종명 코드집합
+    exampleBoolean: false
+  CodeSystem/krcore-vcnt-types:
+    name: KR Core Vaccination Types
+    description: KR Core 예방접종 유형 코드체계
+    exampleBoolean: false
+  ValueSet/krcore-vital-signs-codes:
+    name: KR Core Vital Signs Codes
+    description: KR Core 활력징후 및 신체 계측 항목 코드집합
+    exampleBoolean: false
+  Observation/krcore-alcoholusestatus-example-01:
+    name: krcore-alcoholusestatus-example-01
+    description: 음주상태 평가 결과 예제 - 금주 시작일
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-alcoholusestatus
+  Observation/krcore-alcoholusestatus-example-02:
+    name: krcore-alcoholusestatus-example-02
+    description: 음주상태 평가 결과 예제 - 평생 음주 여부
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-alcoholusestatus
+  Observation/krcore-alcoholusestatus-example-03:
+    name: krcore-alcoholusestatus-example-03
+    description: 음주상태 평가 결과 예제 - 음주 정보 묶음
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-alcoholusestatus
+  Observation/krcore-alcoholusestatus-example-04:
+    name: krcore-alcoholusestatus-example-04
+    description: 음주상태 평가 결과 예제 - 평생 음주 여부 (묶음)
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-alcoholusestatus
+  Observation/krcore-alcoholusestatus-example-05:
+    name: krcore-alcoholusestatus-example-05
+    description: 음주상태 평가 결과 예제 - 주종 (묶음)
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-alcoholusestatus
+  Observation/krcore-alcoholusestatus-example-06:
+    name: krcore-alcoholusestatus-example-06
+    description: 음주상태 평가 결과 예제 - 첫 음주 나이 (묶음)
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-alcoholusestatus
+  AllergyIntolerance/krcore-allergyintolerance-example-01:
+    name: krcore-allergyintolerance-example-01
+    description: 의약품에 대한 알레르기 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-allergyintolerance
+  AllergyIntolerance/krcore-allergyintolerance-example-02:
+    name: krcore-allergyintolerance-example-02
+    description: 의약품에 대한 알레르기 정보 예제 - 상세
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-allergyintolerance
+  AllergyIntolerance/krcore-allergyintolerance-example-03:
+    name: krcore-allergyintolerance-example-03
+    description: 식품에 대한 알레르기 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-allergyintolerance
+  Observation/krcore-bodyheight-example-01:
+    name: krcore-bodyheight-example-01
+    description: 신장 측정 결과 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-bodyheight
+  Observation/krcore-bodytemperature-example-01:
+    name: krcore-bodytemperature-example-01
+    description: 체온 측정 결과 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-bodytemperature
+  Observation/krcore-bodytemperature-example-02:
+    name: krcore-bodytemperature-example-02
+    description: 만성폐쇄성폐질환 정기 외래 진료 시나리오 - LOINC와 MDC를 함께 사용한 체온 측정 결과
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-bodytemperature
+  Observation/krcore-bodyweight-example-01:
+    name: krcore-bodyweight-example-01
+    description: 체중 측정 결과 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-bodyweight
+  Condition/krcore-condition-chief-complaint-example-01:
+    name: krcore-condition-chief-complaint-example-01
+    description: 주호소 정보 예제 - 하복부 통증
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-condition-chief-complaint
+  Condition/krcore-condition-chief-complaint-example-02:
+    name: krcore-condition-chief-complaint-example-02
+    description: 주호소 정보 예제 - 장염
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-condition-chief-complaint
+  Condition/krcore-condition-encounter-diagnosis-example-01:
+    name: krcore-condition-encounter-diagnosis-example-01
+    description: 진단 정보 예제 - 요관의 결석
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-condition-encounter-diagnosis
+  Condition/krcore-condition-encounter-diagnosis-example-02:
+    name: krcore-condition-encounter-diagnosis-example-02
+    description: 진단 정보 예제 - 장염
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-condition-encounter-diagnosis
+  Condition/krcore-condition-encounter-diagnosis-example-03:
+    name: krcore-condition-encounter-diagnosis-example-03
+    description: 만성폐쇄성폐질환 정기 외래 진료 시나리오 - KCD-9와 SNOMED CT를 함께 사용한 만성폐쇄성폐질환 진단 정보
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-condition-encounter-diagnosis
+  DiagnosticReport/krcore-diagnosticreport-diagnostic-imaging-example-01:
+    name: krcore-diagnosticreport-diagnostic-imaging-example-01
+    description: 진단영상검사-초음파검사 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-diagnostic-imaging
+  DiagnosticReport/krcore-diagnosticreport-diagnostic-imaging-example-02:
+    name: krcore-diagnosticreport-diagnostic-imaging-example-02
+    description: 진단영상검사-핵의학검사 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-diagnostic-imaging
+  DiagnosticReport/krcore-diagnosticreport-function-test-example-01:
+    name: krcore-diagnosticreport-function-test-example-01
+    description: 기능검사 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-function-tests
+  DiagnosticReport/krcore-diagnosticreport-function-test-example-02:
+    name: krcore-diagnosticreport-function-test-example-02
+    description: 만성폐쇄성폐질환 정기 외래 진료 시나리오 - 폐기능검사 보고서 정보
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-function-tests
+  DiagnosticReport/krcore-diagnosticreport-specimen-results-example-01:
+    name: krcore-diagnosticreport-specimen-results-example-01
+    description: 검체검사 정보 예제 - 결석 분석
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-specimen-results
+  DiagnosticReport/krcore-diagnosticreport-specimen-results-example-02:
+    name: krcore-diagnosticreport-specimen-results-example-02
+    description: 검체검사 정보 예제 - 에리스로포이에틴 검사
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-specimen-results
+  DiagnosticReport/krcore-diagnosticreport-specimen-results-example-03:
+    name: krcore-diagnosticreport-specimen-results-example-03
+    description: 검체검사 정보 예제 - 조직병리검사
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-diagnosticreport-specimen-results
+  Encounter/krcore-encounter-example-01:
+    name: krcore-encounter-example-01
+    description: 진료 정보 예제 - 외래
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-encounter
+  Encounter/krcore-encounter-example-02:
+    name: krcore-encounter-example-02
+    description: 진료 정보 예제 - 내원
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-encounter
+  Encounter/krcore-encounter-example-03:
+    name: krcore-encounter-example-03
+    description: 만성폐쇄성폐질환 정기 외래 진료 시나리오 - 만성폐쇄성폐질환 정기 외래 진료
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-encounter
+  Organization/krcore-healthcare-organization-example-01:
+    name: krcore-healthcare-organization-example-01
+    description: 상급종합병원 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-healthcare-organization
+  Organization/krcore-healthcare-organization-example-02:
+    name: krcore-healthcare-organization-example-02
+    description: 만성폐쇄성폐질환 정기 외래 진료 시나리오 - 복수 식별자를 사용하는 의료기관 정보
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-healthcare-organization
+  Observation/krcore-heartrate-example-01:
+    name: krcore-heartrate-example-01
+    description: 맥박수 측정 결과 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-heartrate
+  Observation/krcore-heartrate-example-02:
+    name: krcore-heartrate-example-02
+    description: 만성폐쇄성폐질환 정기 외래 진료 시나리오 - MDC 및 추가 LOINC를 함께 사용한 맥박수 측정 결과
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-heartrate
+  ImagingStudy/krcore-imagingstudy-example-01:
+    name: krcore-imagingstudy-example-01
+    description: 진단영상검사 초음파 영상 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-imagingstudy
+  ImagingStudy/krcore-imagingstudy-example-02:
+    name: krcore-imagingstudy-example-02
+    description: 진단영상검사 핵의학검사 영상 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-imagingstudy
+  Immunization/krcore-immunization-example-01:
+    name: krcore-immunization-example-01
+    description: 인플루엔자 예방 접종 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-immunization
+  Immunization/krcore-immunization-example-02:
+    name: krcore-immunization-example-02
+    description: B형간염 예방 접종 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-immunization
+  Immunization/krcore-immunization-example-03:
+    name: krcore-immunization-example-03
+    description: 만성폐쇄성폐질환 정기 외래 진료 시나리오 - 복수 코드체계를 사용한 인플루엔자 예방접종 정보
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-immunization
+  Practitioner/krcore-medicaldoctor-example-01:
+    name: krcore-medicaldoctor-example-01
+    description: 진료의 정보 예제 01
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-medical-doctor
+  Practitioner/krcore-medicaldoctor-example-02:
+    name: krcore-medicaldoctor-example-02
+    description: 진료의 정보 예제 02 - 개인정보보호
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-medical-doctor
+  PractitionerRole/krcore-medicaldoctorrole-example-01:
+    name: krcore-medicaldoctorrole-example-01
+    description: 진료의 역할 정보 예제 01
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-medical-doctor-role
+  PractitionerRole/krcore-medicaldoctorrole-example-02:
+    name: krcore-medicaldoctorrole-example-02
+    description: 진료의 역할 정보 예제 02
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-medical-doctor-role
+  Medication/krcore-medication-example-01:
+    name: krcore-medication-example-01
+    description: 간단한 약품 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-medication
+  Medication/krcore-medication-example-02:
+    name: krcore-medication-example-02
+    description: 다양한 성분 정보를 포함한 약품 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-medication
+  Medication/krcore-medication-example-03:
+    name: krcore-medication-example-03
+    description: 간단한 약품 정보 예제 (약품성분명을 모르는 경우)
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-medication
+  MedicationRequest/krcore-medicationrequest-example-01:
+    name: krcore-medicationrequest-example-01
+    description: 약품 처방 정보 예제 - medicationReference 사용
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-medicationrequest
+  MedicationRequest/krcore-medicationrequest-example-02:
+    name: krcore-medicationrequest-example-02
+    description: 약품 처방 정보 예제 - medicationCodeableConcept 사용
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-medicationrequest
+  MedicationRequest/krcore-medicationrequest-example-03:
+    name: krcore-medicationrequest-example-03
+    description: 다양한 성분 정보를 포함한 약품 처방 정보 예제 - medicationCodeableConcept 사용
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-medicationrequest
+  MedicationRequest/krcore-medicationrequest-example-04:
+    name: krcore-medicationrequest-example-04
+    description: 약품 처방 정보 예제 (약품성분명을 모르는 경우) - medicationCodeableConcept 사용
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-medicationrequest
+  Practitioner/krcore-nurse-example-01:
+    name: krcore-nurse-example-01
+    description: 간호사 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-practitioner
+  PractitionerRole/krcore-nurserole-example-01:
+    name: krcore-nurserole-example-01
+    description: 간호사 역할 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-practitioner-role
+  Observation/krcore-observation-function-test-example-01:
+    name: krcore-observation-function-test-example-01
+    description: 기능검사 결과 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-observation-function-test
+  Observation/krcore-observation-function-test-example-02:
+    name: krcore-observation-function-test-example-02
+    description: 만성폐쇄성폐질환 정기 외래 진료 시나리오 - 문자열로 표현한 폐기능검사 결과 정보
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-observation-function-test
+  Observation/krcore-observation-laboratory-result-example-01:
+    name: krcore-observation-laboratory-result-example-01
+    description: CBC 검사 결과 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-observation-laboratory-result
+  Observation/krcore-observation-laboratory-result-example-02:
+    name: krcore-observation-laboratory-result-example-02
+    description: 유방암 검사 결과 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-observation-laboratory-result
+  Observation/krcore-observation-laboratory-result-example-03:
+    name: krcore-observation-laboratory-result-example-03
+    description: 혈청 검사 결과 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-observation-laboratory-result
+  Observation/krcore-observation-lst-pref-example-01:
+    name: krcore-observation-lst-pref-example-01
+    description: 연명의료 의향 예제 - 연명의료 희망
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-observation-lst-pref
+  Observation/krcore-observation-lst-pref-example-02:
+    name: krcore-observation-lst-pref-example-02
+    description: 만성폐쇄성폐질환 정기 외래 진료 시나리오 - 연명의료 의향 부정
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-observation-lst-pref
+  Observation/krcore-observation-vs-bloodpressure-example-01:
+    name: krcore-observation-vs-bloodpressure-example-01
+    description: 혈압측정 결과 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-bloodpressure
+  Observation/krcore-observation-vs-bloodpressure-example-02:
+    name: krcore-observation-vs-bloodpressure-example-02
+    description: 혈압측정 결과 예제 - 평균동맥압 포함
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-bloodpressure
+  Observation/krcore-observation-vs-bloodpressure-example-03:
+    name: krcore-observation-vs-bloodpressure-example-03
+    description: 만성폐쇄성폐질환 정기 외래 진료 시나리오 - LOINC와 MDC를 함께 사용한 혈압 측정 결과
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-bloodpressure
+  Observation/krcore-observation-vs-headcircumference-example-01:
+    name: krcore-observation-vs-headcircumference-example-01
+    description: 머리둘레 측정 결과 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-vitalsigns
+  Organization/krcore-organization-example-01:
+    name: krcore-organization-example-01
+    description: 비요양기관 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-organization
+  Organization/krcore-organization-example-02:
+    name: krcore-organization-example-02
+    description: 병원내 부서 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-organization
+  Practitioner/krcore-paramedic-example-01:
+    name: krcore-paramedic-example-01
+    description: 응급구조사 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-practitioner
+  PractitionerRole/krcore-paramedicrole-example-01:
+    name: krcore-paramedicrole-example-01
+    description: 응급구조사 역할 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-practitioner-role
+  Patient/krcore-patient-example-01:
+    name: krcore-patient-example-01
+    description: 환자 정보 예제 01
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-patient
+  Patient/krcore-patient-example-02:
+    name: krcore-patient-example-02
+    description: 환자 정보 예제 02
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-patient
+  Patient/krcore-patient-example-03:
+    name: krcore-patient-example-03
+    description: 환자 정보 예제 - 개인정보보호
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-patient
+  Patient/krcore-patient-example-04:
+    name: krcore-patient-example-04
+    description: 환자 정보 예제 - 신원미확인
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-patient
+  Patient/krcore-patient-example-05:
+    name: krcore-patient-example-05
+    description: 환자 정보 예제 05
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-patient
+  Patient/krcore-patient-example-06:
+    name: krcore-patient-example-06
+    description: 만성폐쇄성폐질환 정기 외래 진료 시나리오 - 만성폐쇄성폐질환 정기 외래 환자 정보
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-patient
+  Procedure/krcore-procedure-anesthesia-example-01:
+    name: krcore-procedure-anesthesia-example-01
+    description: 제왕 절개 수술의 일부로 수행된 마취
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-procedure
+  Procedure/krcore-procedure-example-01:
+    name: krcore-procedure-example-01
+    description: 체외충격파쇄석술(비수술) 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-procedure
+  Procedure/krcore-procedure-example-02:
+    name: krcore-procedure-example-02
+    description: 제왕 절개 수술
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-procedure
+  Observation/krcore-pulseoximetry-example-01:
+    name: krcore-pulseoximetry-example-01
+    description: 맥박산소포화도 측정 결과 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-pulseoximetry
+  Observation/krcore-respiratoryrate-example-01:
+    name: krcore-respiratoryrate-example-01
+    description: 호흡수 측정 결과 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-respiratoryrate
+  Observation/krcore-smokingstatus-example-01:
+    name: krcore-smokingstatus-example-01
+    description: 흡연상태 평가 결과 예제 - 흡연 여부
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-smokingstatus
+  Observation/krcore-smokingstatus-example-02:
+    name: krcore-smokingstatus-example-02
+    description: 흡연상태 평가 결과 예제 - 흡연 여부 서술
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-smokingstatus
+  Observation/krcore-smokingstatus-example-03:
+    name: krcore-smokingstatus-example-03
+    description: 흡연상태 평가 결과 예제 - 흡연 정보 묶음
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-smokingstatus
+  Observation/krcore-smokingstatus-example-04:
+    name: krcore-smokingstatus-example-04
+    description: 흡연상태 평가 결과 예제 - 흡연 여부 (묶음)
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-smokingstatus
+  Observation/krcore-smokingstatus-example-05:
+    name: krcore-smokingstatus-example-05
+    description: 흡연상태 평가 결과 예제 - 담배 종류 (묶음)
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-smokingstatus
+  Observation/krcore-smokingstatus-example-06:
+    name: krcore-smokingstatus-example-06
+    description: 흡연상태 평가 결과 예제 - 하루 평균 흡연량 (묶음)
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-smokingstatus
+  Observation/krcore-smokingstatus-example-07:
+    name: krcore-smokingstatus-example-07
+    description: 흡연상태 평가 결과 예제 - 흡연 시작 연령 (묶음)
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-smokingstatus
+  Observation/krcore-smokingstatus-example-08:
+    name: krcore-smokingstatus-example-08
+    description: 흡연상태 평가 결과 예제 - 흡연 기간 (묶음)
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-smokingstatus
+  Specimen/krcore-specimen-example-01:
+    name: krcore-specimen-example-01
+    description: 검체 - 혈청 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-specimen
+  Specimen/krcore-specimen-example-02:
+    name: krcore-specimen-example-02
+    description: 검체 - 모세혈관 혈액 정보 예제
+    exampleCanonical: http://www.hl7korea.or.kr/fhir/krcore/StructureDefinition/krcore-specimen
+  NamingSystem/ns-mohw-md-license-id:
+    name: MOHW MD License Id
+    description: 보건복지부 진료의 면허 식별자 명명체계
+    exampleBoolean: false
+  CodeSystem/mohw-practitioner-qualification-types:
+    name: MOHW Practitioner Qualification Types
+    description: 보건복지부 면허종별/자격종별 코드체계
+    exampleBoolean: false
+  NamingSystem/ns-mohw-practitioner-qualification-types:
+    name: MOHW Practitioner Qualification Types
+    description: 보건복지부 자격종별 코드 명명체계
+    exampleBoolean: false

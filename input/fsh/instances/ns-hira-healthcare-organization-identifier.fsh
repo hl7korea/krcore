@@ -1,14 +1,16 @@
 Instance: ns-hira-healthcare-organization-identifier
 InstanceOf: NamingSystem
+Title: "HIRA Healthcare Organization Identifier"
+Description: "건강보험심사평가원 요양기관 식별자 명명체계"
 Usage: #definition
 * extension[0].url = "http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url"
 * extension[=].valueUri = "http://www.hl7korea.or.kr/fhir/krcore/NamingSystem/ns-hira-healthcare-organization-identifier"
 * extension[+].url = "http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version"
-* extension[=].valueString = "1.0.2"
+* extension[=].valueString = "3.0.0-ballot"
 * name = "HIRA_Healthcare_Organization_Identifier"
 * status = #active
 * kind = #identifier
-* date = "2023-06-30"
+* date = "2026-10-27T18:08:41+09:00"
 * publisher = "HL7 Korea"
 * type = $v2-0203#PRN "Provider number"
 * description = "건강보험심사평가원 요양기관 식별자 명명체계"

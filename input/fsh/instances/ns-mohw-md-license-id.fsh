@@ -1,14 +1,16 @@
 Instance: ns-mohw-md-license-id
 InstanceOf: NamingSystem
+Title: "MOHW MD License Id"
+Description: "보건복지부 진료의 면허 식별자 명명체계"
 Usage: #definition
 * extension[0].url = "http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url"
 * extension[=].valueUri = "http://www.hl7korea.or.kr/fhir/krcore/NamingSystem/ns-mohw-md-license-id"
 * extension[+].url = "http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version"
-* extension[=].valueString = "1.0.2"
+* extension[=].valueString = "3.0.0-ballot"
 * name = "MOHW_MD_License_Id"
 * status = #active
 * kind = #identifier
-* date = "2023-06-30"
+* date = "2026-10-27T18:08:41+09:00"
 * publisher = "HL7 Korea"
 * type = $v2-0203#PRN "Provider number"
 * description = "보건복지부 진료의 면허 식별자 명명체계"
